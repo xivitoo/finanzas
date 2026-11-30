@@ -1,0 +1,134 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Connection check document (read-only single doc)
+    match /test/connection {
+      allow get: if true;
+      allow list, write: if false;
+    }
+
+    // Shared Helper Primitives
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidUuid(id) {
+      return id is string
+        && id.size() == 36
+        && id.matches('^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$');
+    }
+
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 8
+        && id.size() <= 64
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidGroup(data, groupId) {
+      return data.keys().hasAll(['id', 'title', 'participants', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'title', 'participants', 'createdAt', 'updatedAt'])
+        && data.id is string
+        && data.id == groupId
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 80
+        && data.participants is list
+        && data.participants.size() >= 1
+        && data.participants.size() <= 30
+        && data.participants[0] is string
+        && data.participants[0].size() >= 1
+        && data.participants[0].size() <= 50
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidGroupExpense(data, expenseId) {
+      return data.keys().hasAll(['id', 'description', 'amountCents', 'paidBy', 'splitBetween', 'isSettlement', 'date', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'description', 'amountCents', 'paidBy', 'splitBetween', 'customShares', 'isSettlement', 'date', 'createdAt', 'updatedAt'])
+        && data.id is string
+        && data.id == expenseId
+        && data.description is string
+        && data.description.size() >= 1
+        && data.description.size() <= 120
+        && data.amountCents is int
+        && data.amountCents > 0
+        && data.amountCents <= 100000000
+        && data.paidBy is string
+        && data.paidBy.size() >= 1
+        && data.paidBy.size() <= 50
+        && data.splitBetween is list
+        && data.splitBetween.size() >= 1
+        && data.splitBetween.size() <= 30
+        && data.splitBetween[0] is string
+        && data.splitBetween[0].size() >= 1
+        && data.splitBetween[0].size() <= 50
+        && (!('customShares' in data) || (data.customShares is map && data.customShares.size() <= 30))
+        && data.isSettlement is bool
+        && data.date is string
+        && data.date.size() == 10
+        && data.date.matches('^\\d{4}-\\d{2}-\\d{2}$')
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Capability-URL Group Rooms (#/g/[uuid])
+    // list is strictly denied so groups cannot be enumerated; only exact UUID holders can read/collaborate.
+    match /groups/{groupId} {
+      allow get: if isValidUuid(groupId);
+      allow list: if false;
+      allow create: if isValidUuid(groupId)
+        && isValidGroup(incoming(), groupId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidUuid(groupId)
+        && isValidGroup(incoming(), groupId)
+        && incoming().id == existing().id
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'participants', 'updatedAt']);
+      allow delete: if false;
+
+      match /expenses/{expenseId} {
+        allow get: if isValidUuid(groupId) && isValidId(expenseId);
+        allow list: if isValidUuid(groupId);
+        allow create: if isValidUuid(groupId)
+          && isValidId(expenseId)
+          && isValidGroupExpense(incoming(), expenseId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/groups/$(groupId));
+        allow update: if isValidUuid(groupId)
+          && isValidId(expenseId)
+          && isValidGroupExpense(incoming(), expenseId)
+          && incoming().id == existing().id
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'description',
+            'amountCents',
+            'paidBy',
+            'splitBetween',
+            'customShares',
+            'isSettlement',
+            'date',
+            'updatedAt'
+          ]);
+        allow delete: if isValidUuid(groupId)
+          && isValidId(expenseId)
+          && exists(/databases/$(database)/documents/groups/$(groupId));
+      }
+    }
+  }
+}

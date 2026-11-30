@@ -1,0 +1,118 @@
+{
+  "entities": {
+    "SharedGroup": {
+      "title": "SharedGroup",
+      "description": "Sala de cuentas claras en grupo identificada por un UUID v4 único en la ruta.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "UUID v4 del grupo",
+          "minLength": 36,
+          "maxLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Nombre del grupo",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "participants": {
+          "type": "array",
+          "description": "Lista acotada de participantes del grupo (1 a 30)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Fecha de creación en servidor"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Última actualización en servidor"
+        }
+      },
+      "required": ["id", "title", "participants", "createdAt", "updatedAt"]
+    },
+    "SharedGroupExpense": {
+      "title": "SharedGroupExpense",
+      "description": "Gasto o liquidación dentro de una sala de grupo compartida.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Identificador único del gasto",
+          "minLength": 8,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "description": {
+          "type": "string",
+          "description": "Concepto del gasto o liquidación",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "amountCents": {
+          "type": "integer",
+          "description": "Importe en céntimos de euro (> 0)"
+        },
+        "paidBy": {
+          "type": "string",
+          "description": "Nombre del participante que pagó",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "splitBetween": {
+          "type": "array",
+          "description": "Participantes entre quienes se reparte el gasto"
+        },
+        "customShares": {
+          "type": "object",
+          "description": "Mapa opcional de importes personalizados por participante en céntimos"
+        },
+        "isSettlement": {
+          "type": "boolean",
+          "description": "Indica si el movimiento es un pago de liquidación de deuda"
+        },
+        "date": {
+          "type": "string",
+          "description": "Fecha YYYY-MM-DD",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Fecha de creación en servidor"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Fecha de actualización en servidor"
+        }
+      },
+      "required": [
+        "id",
+        "description",
+        "amountCents",
+        "paidBy",
+        "splitBetween",
+        "isSettlement",
+        "date",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/groups/{groupId}": {
+      "schema": { "$ref": "#/entities/SharedGroup" },
+      "description": "Salas compartidas de Cuentas Claras accesibles únicamente mediante su UUID v4."
+    },
+    "/groups/{groupId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/SharedGroupExpense" },
+      "description": "Movimientos y liquidaciones de cada grupo compartido."
+    }
+  }
+}

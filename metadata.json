@@ -1,0 +1,6 @@
+{
+  "name": "XIVIOT Presupuesto",
+  "description": "Gestor de presupuesto personal Local-First y cuentas claras compartidas por enlace único.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

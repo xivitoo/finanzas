@@ -373,7 +373,7 @@ export default function App() {
           <div className="px-5 py-4 border-b border-neutral-100 dark:border-neutral-800 shrink-0 flex items-center">
             <img
               src="./assets/aistudio/Gemini_Generated_Image_2dzp4o2dzp4o2dzp_7aa4794d.jpg"
-              alt="XIVIOT"
+              alt="Finanzas by XivIoT"
               className="h-11 w-11 rounded-xl object-cover shrink-0 bg-black"
             />
           </div>

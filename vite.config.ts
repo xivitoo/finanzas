@@ -16,8 +16,8 @@ export default defineConfig(() => {
         includeManifestIcons: false,
         manifest: {
           id: './',
-          name: 'XIVIOT Presupuesto',
-          short_name: 'XIVIOT',
+          name: 'Finanzas by XivIoT',
+          short_name: 'Finanzas',
           description: 'Gestor de presupuesto personal Local-First y cuentas claras compartidas por enlace único.',
           theme_color: '#0f0f0f',
           background_color: '#0f0f0f',

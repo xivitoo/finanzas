@@ -55,6 +55,20 @@ export async function connectGoogleDrive(): Promise<DriveConnectionState> {
       userEmail: result.user.email,
       displayName: result.user.displayName,
     };
+  } catch (err: unknown) {
+    const code = (err as { code?: string })?.code;
+    if (code === 'auth/unauthorized-domain') {
+      throw new Error(
+        'Este dominio no está autorizado en Firebase Auth. Añádelo en Firebase Console → Authentication → Settings → Authorized domains.'
+      );
+    }
+    if (code === 'auth/popup-blocked') {
+      throw new Error('El navegador bloqueó la ventana emergente. Permite los popups para continuar.');
+    }
+    if (code === 'auth/popup-closed-by-user') {
+      throw new Error('Se cerró la ventana de inicio de sesión antes de completar la conexión.');
+    }
+    throw err;
   } finally {
     isSigningIn = false;
   }

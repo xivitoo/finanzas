@@ -432,19 +432,25 @@ export default function App() {
         {/* Área principal derecha (sin logotipo superpuesto) */}
         <main className="flex-1 relative h-full min-w-0 flex flex-col">
           {/* Controles flotantes superiores */}
-          <header className="top-0 z-20 pt-safe px-4 pt-3 pb-2 shrink-0">
-            <div className="max-w-4xl mx-auto w-full space-y-2.5">
+          <header className="top-0 z-20 pt-safe-header px-4 sm:px-6 pb-3 shrink-0">
+            <div className="max-w-4xl mx-auto w-full space-y-3">
               {/* Fila 1: selector compacto izquierda + acciones rápidas derecha */}
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center justify-between gap-2 min-w-0">
                 <button
                   type="button"
                   onClick={() => setSwitcherOpen(true)}
-                  className="min-h-[44px] max-w-[230px] sm:max-w-xs px-3.5 rounded-xl bg-white/92 dark:bg-[#171717]/92 backdrop-blur-md shadow-md ring-1 ring-black/10 dark:ring-white/15 flex items-center gap-2 text-sm font-semibold text-neutral-950 dark:text-white hover:bg-white dark:hover:bg-[#1c1c1c] transition active:scale-[0.98]"
+                  className="min-h-[44px] flex-1 min-w-0 max-w-[260px] sm:max-w-xs px-3 sm:px-3.5 rounded-xl bg-white/92 dark:bg-[#171717]/92 backdrop-blur-md shadow-md ring-1 ring-black/10 dark:ring-white/15 flex items-center gap-2 text-xs sm:text-sm font-semibold text-neutral-950 dark:text-white hover:bg-white dark:hover:bg-[#1c1c1c] transition active:scale-[0.98]"
                 >
+                  <img
+                    src="./assets/aistudio/Gemini_Generated_Image_2dzp4o2dzp4o2dzp_7aa4794d.jpg"
+                    alt=""
+                    aria-hidden="true"
+                    className="h-6 w-6 rounded-md object-cover shrink-0 bg-black lg:hidden"
+                  />
                   <span className="truncate">
                     {activeGroupId ? activeGroupTitle : 'Presupuesto Personal'}
                   </span>
-                  <IconChevronDown className="w-4 h-4 text-neutral-500 shrink-0" />
+                  <IconChevronDown className="w-4 h-4 text-neutral-500 shrink-0 ml-auto" />
                 </button>
 
                 <div className="flex items-center gap-2 shrink-0">
@@ -509,7 +515,7 @@ export default function App() {
                           key={tab.id}
                           type="button"
                           onClick={() => setHorizon(tab.id)}
-                          className={`min-h-[44px] px-5 rounded-xl text-xs font-semibold transition whitespace-nowrap ${
+                          className={`min-h-[44px] px-2.5 sm:px-5 rounded-xl text-xs font-semibold transition whitespace-nowrap truncate ${
                             active
                               ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-950'
                               : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white'
@@ -535,7 +541,7 @@ export default function App() {
                           key={tab.id}
                           type="button"
                           onClick={() => setGroupSubTab(tab.id)}
-                          className={`min-h-[44px] px-4 rounded-xl text-xs font-semibold transition whitespace-nowrap ${
+                          className={`min-h-[44px] px-2 sm:px-4 rounded-xl text-xs font-semibold transition whitespace-nowrap truncate ${
                             active
                               ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-950'
                               : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white'
@@ -558,7 +564,7 @@ export default function App() {
           </header>
 
           {/* Escenario principal centrado */}
-          <div className="native-scroll flex-1 min-h-0 px-4 pt-2 pb-40 lg:pb-24">
+          <div className="native-scroll flex-1 min-h-0 px-4 sm:px-6 pt-3 pb-44 lg:pb-24">
             <div className="max-w-4xl mx-auto w-full">
               {!dbLoaded ? (
                 <div className="rounded-3xl bg-white/95 dark:bg-[#171717]/95 border border-neutral-200 dark:border-neutral-800 p-8 text-center">

@@ -561,28 +561,50 @@ export function GroupRoomStage({
               </h2>
             </div>
             <div className="divide-y divide-neutral-100 dark:divide-neutral-800">
-              {group.participants.map((p) => {
-                const bal = balances[p] ?? 0;
-                return (
-                  <div
-                    key={p}
-                    className="min-h-[56px] px-6 py-3 flex items-center justify-between gap-3"
-                  >
-                    <span className="text-sm font-medium text-neutral-950 dark:text-neutral-100">
-                      {p} {identity === p ? '(Tú)' : ''}
-                    </span>
-                    <span
-                      className={`text-sm font-bold font-tabular ${
-                        bal < 0
-                          ? 'text-red-600 dark:text-red-400'
-                          : 'text-neutral-950 dark:text-white'
-                      }`}
-                    >
-                      {formatCents(bal, true)}
-                    </span>
-                  </div>
+              {(() => {
+                const maxAbsBalance = Math.max(
+                  1,
+                  ...group.participants.map((name) => Math.abs(balances[name] ?? 0))
                 );
-              })}
+                return group.participants.map((p) => {
+                  const bal = balances[p] ?? 0;
+                  const barPct =
+                    bal === 0 ? 0 : Math.max(8, Math.round((Math.abs(bal) / maxAbsBalance) * 100));
+                  return (
+                    <div
+                      key={p}
+                      className="min-h-[60px] px-6 py-3 flex items-center justify-between gap-4"
+                    >
+                      <div className="min-w-0 flex-1 space-y-1.5">
+                        <span className="block text-sm font-medium text-neutral-950 dark:text-neutral-100 truncate">
+                          {p} {identity === p ? '(Tú)' : ''}
+                        </span>
+                        <div className="h-1.5 w-full max-w-[180px] rounded-full bg-neutral-100 dark:bg-neutral-800 overflow-hidden">
+                          {barPct > 0 && (
+                            <div
+                              style={{ width: `${barPct}%` }}
+                              className={`h-full rounded-full transition-all duration-300 ${
+                                bal < 0
+                                  ? 'bg-red-600 dark:bg-red-400'
+                                  : 'bg-neutral-900 dark:bg-white'
+                              }`}
+                            />
+                          )}
+                        </div>
+                      </div>
+                      <span
+                        className={`text-sm font-bold font-tabular shrink-0 ${
+                          bal < 0
+                            ? 'text-red-600 dark:text-red-400'
+                            : 'text-neutral-950 dark:text-white'
+                        }`}
+                      >
+                        {formatCents(bal, true)}
+                      </span>
+                    </div>
+                  );
+                });
+              })()}
             </div>
           </section>
         </div>

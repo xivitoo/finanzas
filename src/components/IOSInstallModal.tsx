@@ -17,9 +17,14 @@ export function IOSInstallModal({ open, onClose }: IOSInstallModalProps) {
     >
       <div className="w-full sm:max-w-sm rounded-t-3xl sm:rounded-3xl bg-neutral-50/98 dark:bg-[#0f0f0f]/98 backdrop-blur-md border-t sm:border border-neutral-200 dark:border-neutral-800 shadow-2xl p-6 pb-safe space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-base font-semibold text-neutral-950 dark:text-neutral-100">
-            Instalar en iPhone / iPad
-          </h2>
+          <div>
+            <p className="text-[11px] font-semibold text-neutral-500 dark:text-neutral-400">
+              Finanzas by XivIoT
+            </p>
+            <h2 className="text-base font-semibold text-neutral-950 dark:text-neutral-100 leading-tight">
+              Instalar en iPhone / iPad
+            </h2>
+          </div>
           <button
             type="button"
             onClick={onClose}
@@ -38,7 +43,7 @@ export function IOSInstallModal({ open, onClose }: IOSInstallModalProps) {
             Desliza hacia abajo y toca <strong>Añadir a la pantalla de inicio</strong>.
           </li>
           <li>
-            Abre la app desde tu pantalla de inicio para mantener tus datos locales en IndexedDB protegidos frente al borrado automático de 7 días de Safari.
+            Abre <strong>Finanzas by XivIoT</strong> desde tu pantalla de inicio para mantener tus datos locales en IndexedDB protegidos frente al borrado automático de 7 días de Safari.
           </li>
         </ol>
 

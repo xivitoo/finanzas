@@ -196,6 +196,12 @@ export default function App() {
     return found?.title ?? 'Grupo compartido';
   }, [activeGroupId, savedGroups]);
 
+  useEffect(() => {
+    document.title = activeGroupId
+      ? `${activeGroupTitle} · Finanzas by XivIoT`
+      : 'Finanzas by XivIoT – Presupuesto y Gastos en Grupo';
+  }, [activeGroupId, activeGroupTitle]);
+
   // Navigation handlers
   const navigateToPersonal = () => {
     if (window.location.hash) {
@@ -369,13 +375,21 @@ export default function App() {
       <div className="h-[100dvh] w-full overflow-hidden lg:flex bg-neutral-100 dark:bg-[#0f0f0f] text-neutral-950 dark:text-neutral-100">
         {/* Panel lateral izquierdo en Escritorio (lg+) */}
         <aside className="hidden lg:flex lg:flex-col lg:w-[410px] lg:shrink-0 lg:h-full border-r border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-[#171717]/95">
-          {/* Cabecera limpia con únicamente el logotipo cuadrado redondeado */}
-          <div className="px-5 py-4 border-b border-neutral-100 dark:border-neutral-800 shrink-0 flex items-center">
+          {/* Cabecera limpia con logotipo y marca Finanzas by XivIoT */}
+          <div className="px-5 py-4 border-b border-neutral-100 dark:border-neutral-800 shrink-0 flex items-center gap-3">
             <img
               src="./assets/aistudio/Gemini_Generated_Image_2dzp4o2dzp4o2dzp_7aa4794d.jpg"
               alt="Finanzas by XivIoT"
               className="h-11 w-11 rounded-xl object-cover shrink-0 bg-black"
             />
+            <div className="min-w-0">
+              <p className="text-sm font-bold tracking-tight text-neutral-950 dark:text-white truncate">
+                Finanzas by XivIoT
+              </p>
+              <p className="text-[11px] text-neutral-500 dark:text-neutral-400 truncate">
+                Presupuesto y cuentas claras
+              </p>
+            </div>
           </div>
 
           {/* Cuerpo central con scroll interno discreto */}
@@ -439,18 +453,22 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setSwitcherOpen(true)}
-                  className="min-h-[44px] flex-1 min-w-0 max-w-[260px] sm:max-w-xs px-3 sm:px-3.5 rounded-xl bg-white/92 dark:bg-[#171717]/92 backdrop-blur-md shadow-md ring-1 ring-black/10 dark:ring-white/15 flex items-center gap-2 text-xs sm:text-sm font-semibold text-neutral-950 dark:text-white hover:bg-white dark:hover:bg-[#1c1c1c] transition active:scale-[0.98]"
+                  className="min-h-[46px] flex-1 min-w-0 max-w-[265px] sm:max-w-xs px-3 sm:px-3.5 py-1.5 rounded-xl bg-white/92 dark:bg-[#171717]/92 backdrop-blur-md shadow-md ring-1 ring-black/10 dark:ring-white/15 flex items-center gap-2.5 text-left text-neutral-950 dark:text-white hover:bg-white dark:hover:bg-[#1c1c1c] transition active:scale-[0.98]"
                 >
                   <img
                     src="./assets/aistudio/Gemini_Generated_Image_2dzp4o2dzp4o2dzp_7aa4794d.jpg"
-                    alt=""
-                    aria-hidden="true"
-                    className="h-6 w-6 rounded-md object-cover shrink-0 bg-black lg:hidden"
+                    alt="Finanzas by XivIoT"
+                    className="h-7 w-7 rounded-lg object-cover shrink-0 bg-black lg:hidden"
                   />
-                  <span className="truncate">
-                    {activeGroupId ? activeGroupTitle : 'Presupuesto Personal'}
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[10px] font-semibold tracking-wide text-neutral-500 dark:text-neutral-400 leading-tight truncate">
+                      Finanzas by XivIoT
+                    </span>
+                    <span className="block text-xs sm:text-sm font-semibold leading-tight truncate">
+                      {activeGroupId ? activeGroupTitle : 'Presupuesto Personal'}
+                    </span>
                   </span>
-                  <IconChevronDown className="w-4 h-4 text-neutral-500 shrink-0 ml-auto" />
+                  <IconChevronDown className="w-4 h-4 text-neutral-500 shrink-0" />
                 </button>
 
                 <div className="flex items-center gap-2 shrink-0">

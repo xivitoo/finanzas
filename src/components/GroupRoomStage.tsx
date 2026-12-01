@@ -122,7 +122,7 @@ export function GroupRoomStage({
 
   const handleShareWhatsAppGroup = () => {
     if (!group) return;
-    const text = `Únete a nuestro grupo "${group.title}" para llevar las cuentas claras:\n${shareUrl}`;
+    const text = `Únete a nuestro grupo "${group.title}" en Finanzas by XivIoT para llevar las cuentas claras:\n${shareUrl}`;
     window.location.href = `https://wa.me/?text=${encodeURIComponent(text)}`;
   };
 
@@ -152,7 +152,7 @@ export function GroupRoomStage({
         : settlements.map(
             (t) => `• ${t.from} paga ${formatCents(t.amountCents)} a ${t.to}`
           );
-    const text = `Resumen de liquidación — ${group.title}\n${lines.join('\n')}\n\nVer grupo: ${shareUrl}`;
+    const text = `Resumen de liquidación (${group.title}) · Finanzas by XivIoT\n${lines.join('\n')}\n\nVer grupo: ${shareUrl}`;
     window.location.href = `https://wa.me/?text=${encodeURIComponent(text)}`;
   };
 

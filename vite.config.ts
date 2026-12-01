@@ -17,8 +17,8 @@ export default defineConfig(() => {
         manifest: {
           id: './',
           name: 'Finanzas by XivIoT',
-          short_name: 'Finanzas',
-          description: 'Gestor de presupuesto personal Local-First y cuentas claras compartidas por enlace único.',
+          short_name: 'Finanzas by XivIoT',
+          description: 'Controla tu presupuesto diario, semanal y mensual sin cuentas ni registros, y reparte gastos compartidos al instante con Finanzas by XivIoT.',
           theme_color: '#0f0f0f',
           background_color: '#0f0f0f',
           display: 'standalone',

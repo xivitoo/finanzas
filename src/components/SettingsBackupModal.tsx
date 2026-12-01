@@ -102,9 +102,14 @@ export function SettingsBackupModal({
     >
       <div className="w-full sm:max-w-lg max-h-[90dvh] flex flex-col rounded-t-3xl sm:rounded-3xl bg-neutral-50/98 dark:bg-[#0f0f0f]/98 backdrop-blur-md border-t sm:border border-neutral-200 dark:border-neutral-800 shadow-2xl overflow-hidden">
         <div className="flex items-center justify-between px-6 py-4 border-b border-neutral-200 dark:border-neutral-800 shrink-0">
-          <h2 className="text-lg font-semibold text-neutral-950 dark:text-neutral-100">
-            Ajustes y copia en Drive
-          </h2>
+          <div>
+            <p className="text-[11px] font-semibold text-neutral-500 dark:text-neutral-400">
+              Finanzas by XivIoT
+            </p>
+            <h2 className="text-lg font-semibold text-neutral-950 dark:text-neutral-100 leading-tight">
+              Ajustes y copia en Drive
+            </h2>
+          </div>
           <button
             type="button"
             onClick={onClose}
@@ -224,10 +229,10 @@ export function SettingsBackupModal({
 
           <div className="border-t border-neutral-200 dark:border-neutral-800 pt-5 space-y-3">
             <h3 className="text-sm font-semibold text-neutral-950 dark:text-neutral-100">
-              Instalación y almacenamiento local
+              Finanzas by XivIoT · Almacenamiento local
             </h3>
             <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
-              Tus datos personales se guardan exclusivamente en este dispositivo mediante IndexedDB, sin cuentas ni servidores intermedios.
+              Tus datos personales de Finanzas by XivIoT se guardan exclusivamente en este dispositivo mediante IndexedDB, sin cuentas ni servidores intermedios.
             </p>
 
             {!isStandalone && isInstallable && (

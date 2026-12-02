@@ -4,6 +4,7 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { GroupRoomStage, type GroupSubTab } from './components/GroupRoomStage';
 import {
   IconCloud,
+  IconCoffee,
   IconDownload,
   IconMoon,
   IconPlus,
@@ -14,6 +15,7 @@ import {
   IconChevronDown,
 } from './components/Icons';
 import { IOSInstallModal } from './components/IOSInstallModal';
+import { KOFI_DONATION_URL, KofiDonationToast } from './components/KofiDonationToast';
 import { MobileBottomSheet, type SheetSnap } from './components/MobileBottomSheet';
 import { NewGroupModal } from './components/NewGroupModal';
 import { PersonalDashboard, type HorizonView } from './components/PersonalDashboard';
@@ -626,8 +628,31 @@ export default function App() {
                   onReturnToPersonal={navigateToPersonal}
                 />
               )}
+
+              {/* Pie de página permanente con acceso directo a Donación (Ko-fi) */}
+              <footer className="mt-8 pt-5 border-t border-neutral-200/80 dark:border-neutral-800/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-500 dark:text-neutral-400">
+                <p className="text-center sm:text-left">
+                  <span className="font-semibold text-neutral-700 dark:text-neutral-300">
+                    Finanzas by XivIoT
+                  </span>{' '}
+                  · Privado en tu dispositivo, sin cuentas ni anuncios
+                </p>
+                <a
+                  href={KOFI_DONATION_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Hacer una donación en Ko-fi"
+                  className="min-h-[44px] px-4 rounded-xl bg-white/95 dark:bg-[#171717]/95 border border-neutral-200 dark:border-neutral-800 text-xs font-semibold text-neutral-950 dark:text-white hover:bg-neutral-100 dark:hover:bg-[#1c1c1c] shadow-sm inline-flex items-center justify-center gap-2 transition active:scale-[0.98] shrink-0"
+                >
+                  <IconCoffee className="w-4 h-4 shrink-0" />
+                  <span>Donación</span>
+                </a>
+              </footer>
             </div>
           </div>
+
+          {/* Notificación flotante no intrusiva de Ko-fi */}
+          <KofiDonationToast hasFabVisible={activeGroupId === null} />
 
           {/* Botón flotante principal (+) para apuntar gasto rápido en <3s */}
           {activeGroupId === null && (

@@ -1,9 +1,9 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ContextSwitcherModal } from './components/ContextSwitcherModal';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { GroupRoomStage, type GroupSubTab } from './components/GroupRoomStage';
 import {
-  IconCloud,
+  IconArchive,
   IconCoffee,
   IconDownload,
   IconMoon,
@@ -25,20 +25,12 @@ import { SidebarContent, type SidebarTab } from './components/SidebarContent';
 import { usePWAInstall } from './hooks/usePWAInstall';
 import { useTheme } from './hooks/useTheme';
 import { isValidUuidV4, testFirestoreConnection } from './services/firebaseService';
-import {
-  connectGoogleDrive,
-  disconnectGoogleDrive,
-  downloadBackupFromDrive,
-  hasDriveToken,
-  subscribeDriveAuth,
-  uploadBackupToDrive,
-  type DriveConnectionState,
-} from './services/googleDriveBackupService';
 import { storageDbService } from './services/storageDbService';
 import type {
   BudgetConfig,
   FixedExpenseItem,
   IncomeItem,
+  LocalBackupPayload,
   SavedGroupLink,
   SharedGroup,
   SubscriptionItem,
@@ -88,21 +80,14 @@ export default function App() {
   const [switcherOpen, setSwitcherOpen] = useState(false);
   const [iosGuideOpen, setIosGuideOpen] = useState(false);
 
-  // Google Drive Backup State
-  const [driveState, setDriveState] = useState<DriveConnectionState>({
-    connected: false,
-    userEmail: null,
-    displayName: null,
-  });
+  // Local backup timestamp state
   const [lastBackupTime, setLastBackupTime] = useState<string | null>(() => {
     try {
-      return localStorage.getItem('xiviot_last_drive_backup');
+      return localStorage.getItem('xiviot_last_local_backup');
     } catch {
       return null;
     }
   });
-  const [autoSyncStatus, setAutoSyncStatus] = useState<'idle' | 'syncing' | 'synced' | 'error'>('idle');
-  const syncTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const loadLocalData = useCallback(async () => {
     const [cfg, inc, fix, sub, vars, grps] = await Promise.all([
@@ -122,7 +107,7 @@ export default function App() {
     setDbLoaded(true);
   }, []);
 
-  // Boot: load IndexedDB + test Firestore connection + listen to hash changes + Drive auth
+  // Boot: load IndexedDB + test Firestore connection + listen to hash changes
   useEffect(() => {
     loadLocalData();
     testFirestoreConnection();
@@ -132,44 +117,10 @@ export default function App() {
     };
     window.addEventListener('hashchange', handleHashChange);
 
-    const unsubDrive = subscribeDriveAuth((state) => {
-      setDriveState(state);
-    });
-
     return () => {
       window.removeEventListener('hashchange', handleHashChange);
-      unsubDrive();
     };
   }, [loadLocalData]);
-
-  // Debounced automatic upload to Google Drive when local IndexedDB changes
-  useEffect(() => {
-    const unsubChanges = storageDbService.subscribeChanges(() => {
-      if (!hasDriveToken()) return;
-      if (syncTimerRef.current) clearTimeout(syncTimerRef.current);
-      setAutoSyncStatus('syncing');
-      syncTimerRef.current = setTimeout(async () => {
-        try {
-          const payload = await storageDbService.exportAllData();
-          const result = await uploadBackupToDrive(payload);
-          setLastBackupTime(result.modifiedTime);
-          try {
-            localStorage.setItem('xiviot_last_drive_backup', result.modifiedTime);
-          } catch {
-            // ignore
-          }
-          setAutoSyncStatus('synced');
-        } catch {
-          setAutoSyncStatus('error');
-        }
-      }, 3500);
-    });
-
-    return () => {
-      unsubChanges();
-      if (syncTimerRef.current) clearTimeout(syncTimerRef.current);
-    };
-  }, []);
 
   // Derived budget math
   const summary = useMemo(
@@ -288,38 +239,23 @@ export default function App() {
     }
   };
 
-  // Google Drive Backup handlers
-  const handleConnectDrive = async () => {
-    const state = await connectGoogleDrive();
-    setDriveState(state);
-  };
-
-  const handleDisconnectDrive = async () => {
-    await disconnectGoogleDrive();
-    setDriveState({ connected: false, userEmail: null, displayName: null });
-    setAutoSyncStatus('idle');
-  };
-
-  const handleManualBackup = async () => {
-    const payload = await storageDbService.exportAllData();
-    const res = await uploadBackupToDrive(payload);
-    setLastBackupTime(res.modifiedTime);
+  // Local Backup Export / Import handlers
+  const handleRecordExportTime = (isoTime: string) => {
+    setLastBackupTime(isoTime);
     try {
-      localStorage.setItem('xiviot_last_drive_backup', res.modifiedTime);
+      localStorage.setItem('xiviot_last_local_backup', isoTime);
     } catch {
       // ignore
     }
-    setAutoSyncStatus('synced');
   };
 
-  const handleRestoreBackup = async () => {
-    const res = await downloadBackupFromDrive();
-    if (!res) {
-      throw new Error('No se encontró ningún archivo backup_presupuesto.json en tu Google Drive.');
-    }
-    await storageDbService.restoreAllData(res.payload);
+  const handleExportLocalData = async (): Promise<LocalBackupPayload> => {
+    return storageDbService.exportAllData();
+  };
+
+  const handleImportLocalData = async (payload: LocalBackupPayload) => {
+    await storageDbService.restoreAllData(payload);
     await loadLocalData();
-    setLastBackupTime(res.modifiedTime);
   };
 
   const handleMobileTabPress = (tab: SidebarTab) => {
@@ -496,10 +432,10 @@ export default function App() {
                     type="button"
                     onClick={() => setSettingsOpen(true)}
                     className="h-11 w-11 rounded-xl bg-white/92 dark:bg-[#171717]/92 backdrop-blur-md shadow-md ring-1 ring-black/10 dark:ring-white/15 flex items-center justify-center text-neutral-950 dark:text-white hover:bg-white dark:hover:bg-[#1c1c1c] transition active:scale-[0.98]"
-                    aria-label="Ajustes y copia en Google Drive"
-                    title="Ajustes y copia en Google Drive"
+                    aria-label="Exportar e importar copia de seguridad"
+                    title="Exportar e importar copia de seguridad"
                   >
-                    <IconCloud className="w-5 h-5" />
+                    <IconArchive className="w-5 h-5" />
                   </button>
 
                   <button
@@ -746,13 +682,10 @@ export default function App() {
         <SettingsBackupModal
           open={settingsOpen}
           onClose={() => setSettingsOpen(false)}
-          driveState={driveState}
           lastBackupTime={lastBackupTime}
-          autoSyncStatus={autoSyncStatus}
-          onConnectDrive={handleConnectDrive}
-          onDisconnectDrive={handleDisconnectDrive}
-          onManualBackup={handleManualBackup}
-          onRestoreBackup={handleRestoreBackup}
+          onExportData={handleExportLocalData}
+          onImportData={handleImportLocalData}
+          onRecordExportTime={handleRecordExportTime}
           isInstallable={isInstallable}
           isStandalone={isStandalone}
           isIOS={isIOS}

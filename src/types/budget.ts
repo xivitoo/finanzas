@@ -42,6 +42,25 @@ export interface BudgetConfig {
   updatedAt: string;
 }
 
+export type CommissionType = 'fixed' | 'percent';
+export type InvestmentInputMode = 'amount' | 'shares';
+
+export interface StockInvestment {
+  symbol: string;
+  label?: string;
+  invested: boolean;
+  inputMode: InvestmentInputMode;
+  investedAmountEur: number;
+  shares: number;
+  entryPrice: number;
+  quoteCurrency: string;
+  commissionType: CommissionType;
+  buyCommissionValue: number;
+  sellCommissionValue: number;
+  includeSellCommission: boolean;
+  updatedAt: string;
+}
+
 export interface LocalBackupPayload {
   version: 1;
   exportedAt: string;
@@ -51,6 +70,7 @@ export interface LocalBackupPayload {
   subscriptions: SubscriptionItem[];
   variableExpenses: VariableExpense[];
   savedGroups: SavedGroupLink[];
+  investments?: StockInvestment[];
 }
 
 export interface SharedGroup {

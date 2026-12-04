@@ -4,12 +4,13 @@ import type {
   IncomeItem,
   LocalBackupPayload,
   SavedGroupLink,
+  StockInvestment,
   SubscriptionItem,
   VariableExpense,
 } from '../types/budget';
 
 const DB_NAME = 'xiviot_budget_db';
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 
 const STORES = {
   CONFIG: 'config',
@@ -18,6 +19,7 @@ const STORES = {
   SUBSCRIPTIONS: 'subscriptions',
   VARIABLE_EXPENSES: 'variableExpenses',
   SAVED_GROUPS: 'savedGroups',
+  INVESTMENTS: 'investments',
 } as const;
 
 type StoreName = (typeof STORES)[keyof typeof STORES];
@@ -67,6 +69,9 @@ function openDb(): Promise<IDBDatabase> {
       }
       if (!db.objectStoreNames.contains(STORES.SAVED_GROUPS)) {
         db.createObjectStore(STORES.SAVED_GROUPS, { keyPath: 'id' });
+      }
+      if (!db.objectStoreNames.contains(STORES.INVESTMENTS)) {
+        db.createObjectStore(STORES.INVESTMENTS, { keyPath: 'symbol' });
       }
     };
 
@@ -203,16 +208,37 @@ export const storageDbService = {
     await deleteFromStore(STORES.SAVED_GROUPS, id);
   },
 
+  async getInvestments(): Promise<StockInvestment[]> {
+    const list = await getAllFromStore<StockInvestment>(STORES.INVESTMENTS);
+    return list.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+  },
+
+  async saveInvestment(item: StockInvestment): Promise<void> {
+    await putInStore(STORES.INVESTMENTS, item);
+  },
+
+  async deleteInvestment(symbol: string): Promise<void> {
+    await deleteFromStore(STORES.INVESTMENTS, symbol);
+  },
+
   async exportAllData(): Promise<LocalBackupPayload> {
-    const [config, incomes, fixedExpenses, subscriptions, variableExpenses, savedGroups] =
-      await Promise.all([
-        this.getConfig(),
-        this.getIncomes(),
-        this.getFixedExpenses(),
-        this.getSubscriptions(),
-        this.getVariableExpenses(),
-        this.getSavedGroups(),
-      ]);
+    const [
+      config,
+      incomes,
+      fixedExpenses,
+      subscriptions,
+      variableExpenses,
+      savedGroups,
+      investments,
+    ] = await Promise.all([
+      this.getConfig(),
+      this.getIncomes(),
+      this.getFixedExpenses(),
+      this.getSubscriptions(),
+      this.getVariableExpenses(),
+      this.getSavedGroups(),
+      this.getInvestments(),
+    ]);
 
     return {
       version: 1,
@@ -223,6 +249,7 @@ export const storageDbService = {
       subscriptions,
       variableExpenses,
       savedGroups,
+      investments,
     };
   },
 
@@ -250,6 +277,9 @@ export const storageDbService = {
       }
       for (const item of payload.savedGroups ?? []) {
         tx.objectStore(STORES.SAVED_GROUPS).put(item);
+      }
+      for (const item of payload.investments ?? []) {
+        tx.objectStore(STORES.INVESTMENTS).put(item);
       }
       tx.oncomplete = () => resolve();
       tx.onerror = () => reject(tx.error);

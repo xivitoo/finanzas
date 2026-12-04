@@ -1,14 +1,23 @@
 import type { SavedGroupLink } from '../types/budget';
 import { formatShortDateES } from '../utils/budgetMath';
 import { BackToSuiteLink } from './BackToSuiteLink';
-import { IconCheck, IconClose, IconPlus, IconUsers, IconWallet } from './Icons';
+import {
+  IconCheck,
+  IconClose,
+  IconPlus,
+  IconTrendingUp,
+  IconUsers,
+  IconWallet,
+} from './Icons';
 
 interface ContextSwitcherModalProps {
   open: boolean;
   activeGroupId: string | null;
+  activeView: 'personal' | 'bolsa' | 'group';
   savedGroups: SavedGroupLink[];
   onClose: () => void;
   onSelectPersonal: () => void;
+  onSelectBolsa: () => void;
   onSelectGroup: (uuid: string) => void;
   onOpenNewGroup: () => void;
 }
@@ -16,9 +25,11 @@ interface ContextSwitcherModalProps {
 export function ContextSwitcherModal({
   open,
   activeGroupId,
+  activeView,
   savedGroups,
   onClose,
   onSelectPersonal,
+  onSelectBolsa,
   onSelectGroup,
   onOpenNewGroup,
 }: ContextSwitcherModalProps) {
@@ -54,7 +65,7 @@ export function ContextSwitcherModal({
           </div>
         </div>
 
-        <div className="native-scroll p-4 space-y-4 pb-safe">
+        <div className="native-scroll p-4 space-y-3 pb-safe">
           <button
             type="button"
             onClick={() => {
@@ -62,7 +73,7 @@ export function ContextSwitcherModal({
               onClose();
             }}
             className={`w-full min-h-[60px] px-4 rounded-2xl flex items-center justify-between gap-3 transition active:scale-[0.98] ${
-              activeGroupId === null
+              activeView === 'personal'
                 ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-950'
                 : 'bg-white dark:bg-[#171717] border border-neutral-200 dark:border-neutral-800 text-neutral-950 dark:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-800'
             }`}
@@ -73,7 +84,7 @@ export function ContextSwitcherModal({
                 <p className="text-sm font-semibold">Presupuesto Personal</p>
                 <p
                   className={`text-xs ${
-                    activeGroupId === null
+                    activeView === 'personal'
                       ? 'text-neutral-300 dark:text-neutral-600'
                       : 'text-neutral-500 dark:text-neutral-400'
                   }`}
@@ -82,7 +93,37 @@ export function ContextSwitcherModal({
                 </p>
               </div>
             </div>
-            {activeGroupId === null && <IconCheck className="w-5 h-5 shrink-0" />}
+            {activeView === 'personal' && <IconCheck className="w-5 h-5 shrink-0" />}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              onSelectBolsa();
+              onClose();
+            }}
+            className={`w-full min-h-[60px] px-4 rounded-2xl flex items-center justify-between gap-3 transition active:scale-[0.98] ${
+              activeView === 'bolsa'
+                ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-950'
+                : 'bg-white dark:bg-[#171717] border border-neutral-200 dark:border-neutral-800 text-neutral-950 dark:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-800'
+            }`}
+          >
+            <div className="flex items-center gap-3">
+              <IconTrendingUp className="w-5 h-5 shrink-0" />
+              <div className="text-left">
+                <p className="text-sm font-semibold">Bolsa en tiempo real</p>
+                <p
+                  className={`text-xs ${
+                    activeView === 'bolsa'
+                      ? 'text-neutral-300 dark:text-neutral-600'
+                      : 'text-neutral-500 dark:text-neutral-400'
+                  }`}
+                >
+                  Gráfico en vivo, inversiones y comisiones
+                </p>
+              </div>
+            </div>
+            {activeView === 'bolsa' && <IconCheck className="w-5 h-5 shrink-0" />}
           </button>
 
           <div className="space-y-2 pt-2">

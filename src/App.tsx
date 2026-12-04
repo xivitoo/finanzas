@@ -23,6 +23,7 @@ import { PersonalDashboard, type HorizonView } from './components/PersonalDashbo
 import { QuickExpenseModal } from './components/QuickExpenseModal';
 import { SettingsBackupModal } from './components/SettingsBackupModal';
 import { SidebarContent, type SidebarTab } from './components/SidebarContent';
+import { StockMarketStage } from './components/StockMarketStage';
 import { usePWAInstall } from './hooks/usePWAInstall';
 import { useTheme } from './hooks/useTheme';
 import { isValidUuidV4, testFirestoreConnection } from './services/firebaseService';
@@ -34,6 +35,7 @@ import type {
   LocalBackupPayload,
   SavedGroupLink,
   SharedGroup,
+  StockInvestment,
   SubscriptionItem,
   VariableExpense,
 } from './types/budget';
@@ -58,6 +60,7 @@ export default function App() {
   const [sidebarTab, setSidebarTab] = useState<SidebarTab>('resumen');
   const [sheetSnap, setSheetSnap] = useState<SheetSnap>('min');
   const [horizon, setHorizon] = useState<HorizonView>('hoy');
+  const [showBolsa, setShowBolsa] = useState(false);
   const [groupSubTab, setGroupSubTab] = useState<GroupSubTab>('gastos');
 
   // Local IndexedDB state
@@ -72,6 +75,7 @@ export default function App() {
   const [subscriptions, setSubscriptions] = useState<SubscriptionItem[]>([]);
   const [variableExpenses, setVariableExpenses] = useState<VariableExpense[]>([]);
   const [savedGroups, setSavedGroups] = useState<SavedGroupLink[]>([]);
+  const [investments, setInvestments] = useState<StockInvestment[]>([]);
 
   // Modals
   const [quickExpenseOpen, setQuickExpenseOpen] = useState(false);
@@ -91,13 +95,14 @@ export default function App() {
   });
 
   const loadLocalData = useCallback(async () => {
-    const [cfg, inc, fix, sub, vars, grps] = await Promise.all([
+    const [cfg, inc, fix, sub, vars, grps, invs] = await Promise.all([
       storageDbService.getConfig(),
       storageDbService.getIncomes(),
       storageDbService.getFixedExpenses(),
       storageDbService.getSubscriptions(),
       storageDbService.getVariableExpenses(),
       storageDbService.getSavedGroups(),
+      storageDbService.getInvestments(),
     ]);
     setConfig(cfg);
     setIncomes(inc);
@@ -105,6 +110,7 @@ export default function App() {
     setSubscriptions(sub);
     setVariableExpenses(vars);
     setSavedGroups(grps);
+    setInvestments(invs);
     setDbLoaded(true);
   }, []);
 
@@ -114,7 +120,9 @@ export default function App() {
     testFirestoreConnection();
 
     const handleHashChange = () => {
-      setActiveGroupId(parseGroupIdFromHash());
+      const gid = parseGroupIdFromHash();
+      setActiveGroupId(gid);
+      if (gid) setShowBolsa(false);
     };
     window.addEventListener('hashchange', handleHashChange);
 
@@ -150,11 +158,17 @@ export default function App() {
     return found?.title ?? 'Grupo compartido';
   }, [activeGroupId, savedGroups]);
 
+  const activeWorkspaceView: 'personal' | 'bolsa' | 'group' =
+    activeGroupId !== null ? 'group' : showBolsa ? 'bolsa' : 'personal';
+
   useEffect(() => {
-    document.title = activeGroupId
-      ? `${activeGroupTitle} · Finanzas by XivIoT`
-      : 'Finanzas by XivIoT – Presupuesto y Gastos en Grupo';
-  }, [activeGroupId, activeGroupTitle]);
+    document.title =
+      activeWorkspaceView === 'group'
+        ? `${activeGroupTitle} · Finanzas by XivIoT`
+        : activeWorkspaceView === 'bolsa'
+          ? 'Bolsa en tiempo real · Finanzas by XivIoT'
+          : 'Finanzas by XivIoT – Presupuesto y Gastos en Grupo';
+  }, [activeWorkspaceView, activeGroupTitle]);
 
   // Navigation handlers
   const navigateToPersonal = () => {
@@ -162,12 +176,22 @@ export default function App() {
       window.location.hash = '';
     }
     setActiveGroupId(null);
+    setShowBolsa(false);
+  };
+
+  const navigateToBolsa = () => {
+    if (window.location.hash) {
+      window.location.hash = '';
+    }
+    setActiveGroupId(null);
+    setShowBolsa(true);
   };
 
   const navigateToGroup = (uuid: string) => {
     const clean = uuid.toLowerCase();
     window.location.hash = `#/g/${clean}`;
     setActiveGroupId(clean);
+    setShowBolsa(false);
     setGroupSubTab('gastos');
   };
 
@@ -238,6 +262,16 @@ export default function App() {
     if (activeGroupId === uuid) {
       navigateToPersonal();
     }
+  };
+
+  const handleSaveInvestment = async (item: StockInvestment) => {
+    await storageDbService.saveInvestment(item);
+    setInvestments(await storageDbService.getInvestments());
+  };
+
+  const handleDeleteInvestment = async (symbol: string) => {
+    await storageDbService.deleteInvestment(symbol);
+    setInvestments(await storageDbService.getInvestments());
   };
 
   // Local Backup Export / Import handlers
@@ -413,7 +447,11 @@ export default function App() {
                   className="min-h-[44px] flex-1 min-w-0 max-w-[265px] sm:max-w-xs px-3.5 rounded-xl bg-white/92 dark:bg-[#171717]/92 backdrop-blur-md shadow-md ring-1 ring-black/10 dark:ring-white/15 flex items-center justify-between gap-2 text-left text-neutral-950 dark:text-white hover:bg-white dark:hover:bg-[#1c1c1c] transition active:scale-[0.98]"
                 >
                   <span className="text-xs sm:text-sm font-semibold leading-tight truncate min-w-0">
-                    {activeGroupId ? activeGroupTitle : 'Presupuesto Personal'}
+                    {activeWorkspaceView === 'group'
+                      ? activeGroupTitle
+                      : activeWorkspaceView === 'bolsa'
+                        ? 'Bolsa en tiempo real'
+                        : 'Presupuesto Personal'}
                   </span>
                   <IconChevronDown className="w-4 h-4 text-neutral-500 shrink-0" />
                 </button>
@@ -466,7 +504,7 @@ export default function App() {
               {/* Fila 2: selector segmentado rápido */}
               <div className="flex items-center justify-between gap-2">
                 {activeGroupId === null ? (
-                  <div className="rounded-2xl p-1 bg-white/90 dark:bg-[#171717]/90 backdrop-blur-md shadow-sm ring-1 ring-black/10 dark:ring-white/15 grid grid-cols-3 w-full sm:w-auto sm:inline-grid">
+                  <div className="rounded-2xl p-1 bg-white/90 dark:bg-[#171717]/90 backdrop-blur-md shadow-sm ring-1 ring-black/10 dark:ring-white/15 grid grid-cols-4 w-full sm:w-auto sm:inline-grid">
                     {(
                       [
                         { id: 'hoy', label: 'Hoy' },
@@ -474,13 +512,16 @@ export default function App() {
                         { id: 'mes', label: 'Mes' },
                       ] as const
                     ).map((tab) => {
-                      const active = horizon === tab.id;
+                      const active = !showBolsa && horizon === tab.id;
                       return (
                         <button
                           key={tab.id}
                           type="button"
-                          onClick={() => setHorizon(tab.id)}
-                          className={`min-h-[44px] px-2.5 sm:px-5 rounded-xl text-xs font-semibold transition whitespace-nowrap truncate ${
+                          onClick={() => {
+                            setShowBolsa(false);
+                            setHorizon(tab.id);
+                          }}
+                          className={`min-h-[44px] px-2 sm:px-5 rounded-xl text-xs font-semibold transition whitespace-nowrap truncate ${
                             active
                               ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-950'
                               : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white'
@@ -490,6 +531,17 @@ export default function App() {
                         </button>
                       );
                     })}
+                    <button
+                      type="button"
+                      onClick={() => setShowBolsa(true)}
+                      className={`min-h-[44px] px-2 sm:px-5 rounded-xl text-xs font-semibold transition whitespace-nowrap truncate ${
+                        showBolsa
+                          ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-950'
+                          : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white'
+                      }`}
+                    >
+                      Bolsa
+                    </button>
                   </div>
                 ) : (
                   <div className="rounded-2xl p-1 bg-white/90 dark:bg-[#171717]/90 backdrop-blur-md shadow-sm ring-1 ring-black/10 dark:ring-white/15 grid grid-cols-3 w-full sm:w-auto sm:inline-grid">
@@ -537,6 +589,12 @@ export default function App() {
                     Cargando presupuesto...
                   </p>
                 </div>
+              ) : activeWorkspaceView === 'bolsa' ? (
+                <StockMarketStage
+                  investments={investments}
+                  onSaveInvestment={handleSaveInvestment}
+                  onDeleteInvestment={handleDeleteInvestment}
+                />
               ) : activeGroupId === null ? (
                 <PersonalDashboard
                   horizon={horizon}
@@ -597,10 +655,10 @@ export default function App() {
           </div>
 
           {/* Notificación flotante no intrusiva de Ko-fi */}
-          <KofiDonationToast hasFabVisible={activeGroupId === null} />
+          <KofiDonationToast hasFabVisible={activeWorkspaceView === 'personal'} />
 
           {/* Botón flotante principal (+) para apuntar gasto rápido en <3s */}
-          {activeGroupId === null && (
+          {activeWorkspaceView === 'personal' && (
             <button
               type="button"
               onClick={() => {
@@ -710,9 +768,11 @@ export default function App() {
         <ContextSwitcherModal
           open={switcherOpen}
           activeGroupId={activeGroupId}
+          activeView={activeWorkspaceView}
           savedGroups={savedGroups}
           onClose={() => setSwitcherOpen(false)}
           onSelectPersonal={navigateToPersonal}
+          onSelectBolsa={navigateToBolsa}
           onSelectGroup={navigateToGroup}
           onOpenNewGroup={() => setNewGroupOpen(true)}
         />

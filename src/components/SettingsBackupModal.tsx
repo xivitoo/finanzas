@@ -67,6 +67,7 @@ function validateBackupPayload(raw: unknown): LocalBackupPayload {
     subscriptions: candidate.subscriptions,
     variableExpenses: candidate.variableExpenses,
     savedGroups: candidate.savedGroups,
+    investments: Array.isArray(candidate.investments) ? candidate.investments : [],
   };
 }
 
@@ -501,7 +502,8 @@ export function SettingsBackupModal({
                       {pendingImport.incomes.length} ingresos · {pendingImport.fixedExpenses.length}{' '}
                       fijos · {pendingImport.subscriptions.length} suscripciones ·{' '}
                       {pendingImport.variableExpenses.length} gastos ·{' '}
-                      {pendingImport.savedGroups.length} grupos
+                      {pendingImport.savedGroups.length} grupos ·{' '}
+                      {(pendingImport.investments ?? []).length} inversiones
                     </p>
                   </div>
 

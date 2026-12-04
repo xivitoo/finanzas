@@ -1,5 +1,6 @@
 import type { SavedGroupLink } from '../types/budget';
 import { formatShortDateES } from '../utils/budgetMath';
+import { BackToSuiteLink } from './BackToSuiteLink';
 import { IconCheck, IconClose, IconPlus, IconUsers, IconWallet } from './Icons';
 
 interface ContextSwitcherModalProps {
@@ -31,23 +32,26 @@ export function ContextSwitcherModal({
       aria-label="Cambiar de vista"
     >
       <div className="w-full sm:max-w-md max-h-[85dvh] flex flex-col rounded-t-3xl sm:rounded-3xl bg-neutral-50/98 dark:bg-[#0f0f0f]/98 backdrop-blur-md border-t sm:border border-neutral-200 dark:border-neutral-800 shadow-2xl overflow-hidden">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-neutral-200 dark:border-neutral-800 shrink-0">
-          <div>
-            <p className="text-[11px] font-semibold text-neutral-500 dark:text-neutral-400">
+        <div className="flex items-center justify-between gap-2 px-5 sm:px-6 py-4 border-b border-neutral-200 dark:border-neutral-800 shrink-0">
+          <div className="min-w-0 flex-1">
+            <p className="text-[11px] font-semibold text-neutral-500 dark:text-neutral-400 truncate">
               Finanzas by XivIoT
             </p>
-            <h2 className="text-lg font-semibold text-neutral-950 dark:text-neutral-100 leading-tight">
+            <h2 className="text-base sm:text-lg font-semibold text-neutral-950 dark:text-neutral-100 leading-tight truncate">
               Seleccionar espacio
             </h2>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-neutral-500 hover:text-neutral-950 dark:hover:text-white"
-            aria-label="Cerrar"
-          >
-            <IconClose className="w-5 h-5" />
-          </button>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <BackToSuiteLink />
+            <button
+              type="button"
+              onClick={onClose}
+              className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-neutral-500 hover:text-neutral-950 dark:hover:text-white"
+              aria-label="Cerrar"
+            >
+              <IconClose className="w-5 h-5" />
+            </button>
+          </div>
         </div>
 
         <div className="native-scroll p-4 space-y-4 pb-safe">

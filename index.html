@@ -5,46 +5,57 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
     <!-- SEO Principal -->
-    <title>Finanzas by XivIoT – Presupuesto y Gastos en Grupo</title>
+    <title>Finanzas by XivIoT – Presupuesto, Bolsa y Gastos</title>
     <meta
       name="description"
-      content="Controla tu presupuesto diario, semanal y mensual sin cuentas ni registros, y reparte gastos compartidos al instante con Finanzas by XivIoT."
+      content="Controla tu presupuesto diario, semanal y mensual, sigue la bolsa en tiempo real y reparte gastos en grupo sin registro con Finanzas by XivIoT."
     />
     <meta
       name="keywords"
-      content="Finanzas by XivIoT, presupuesto personal, control de gastos, gastos compartidos, cuentas claras, finanzas personales, ahorro mensual, PWA sin registro"
+      content="Finanzas by XivIoT, XivIoT, presupuesto personal, control de gastos, bolsa en tiempo real, calculadora comisiones bolsa, gastos compartidos, cuentas claras, finanzas personales, ahorro mensual, PWA sin registro"
     />
     <meta name="author" content="XivIoT" />
+    <meta name="publisher" content="XivIoT" />
     <meta name="application-name" content="Finanzas by XivIoT" />
     <meta
       name="robots"
       content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
     />
-    <link rel="canonical" href="https://xivitoo.github.io/finanzas/" />
+    <meta
+      name="googlebot"
+      content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="canonical" href="https://xiviot.com/finanzas/" />
+    <link rel="alternate" hreflang="es" href="https://xiviot.com/finanzas/" />
+    <link rel="alternate" hreflang="x-default" href="https://xiviot.com/finanzas/" />
 
     <!-- OpenGraph (Facebook, WhatsApp, Telegram, LinkedIn) -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_ES" />
     <meta property="og:site_name" content="Finanzas by XivIoT" />
-    <meta property="og:title" content="Finanzas by XivIoT – Presupuesto y Gastos en Grupo" />
+    <meta property="og:title" content="Finanzas by XivIoT – Presupuesto, Bolsa y Gastos" />
     <meta
       property="og:description"
-      content="Controla tu presupuesto diario, semanal y mensual sin cuentas ni registros, y reparte gastos compartidos al instante con Finanzas by XivIoT."
+      content="Controla tu presupuesto diario, semanal y mensual, sigue la bolsa en tiempo real y reparte gastos en grupo sin registro con Finanzas by XivIoT."
     />
-    <meta property="og:url" content="https://xivitoo.github.io/finanzas/" />
-    <meta property="og:image" content="https://xivitoo.github.io/finanzas/pwa-512x512.png" />
+    <meta property="og:url" content="https://xiviot.com/finanzas/" />
+    <meta property="og:image" content="https://xiviot.com/finanzas/pwa-512x512.png" />
+    <meta property="og:image:secure_url" content="https://xiviot.com/finanzas/pwa-512x512.png" />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="512" />
     <meta property="og:image:height" content="512" />
     <meta property="og:image:alt" content="Logotipo de Finanzas by XivIoT" />
 
     <!-- Twitter / X Cards -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Finanzas by XivIoT – Presupuesto y Gastos en Grupo" />
+    <meta name="twitter:title" content="Finanzas by XivIoT – Presupuesto, Bolsa y Gastos" />
     <meta
       name="twitter:description"
-      content="Controla tu presupuesto diario, semanal y mensual sin cuentas ni registros, y reparte gastos compartidos al instante con Finanzas by XivIoT."
+      content="Controla tu presupuesto diario, semanal y mensual, sigue la bolsa en tiempo real y reparte gastos en grupo sin registro con Finanzas by XivIoT."
     />
-    <meta name="twitter:image" content="https://xivitoo.github.io/finanzas/pwa-512x512.png" />
+    <meta name="twitter:image" content="https://xiviot.com/finanzas/pwa-512x512.png" />
     <meta name="twitter:image:alt" content="Logotipo de Finanzas by XivIoT" />
 
     <!-- PWA & Móvil -->
@@ -55,7 +66,8 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Finanzas by XivIoT" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-    <link rel="icon" type="image/png" href="./pwa-192x192.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./pwa-192x192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="./pwa-512x512.png" />
 
     <!-- Tipografías -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -71,19 +83,66 @@
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "Organization",
+            "@id": "https://xiviot.com/#organization",
+            "name": "XivIoT",
+            "url": "https://xiviot.com/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://xiviot.com/finanzas/pwa-512x512.png",
+              "width": 512,
+              "height": 512
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://xiviot.com/#website",
+            "url": "https://xiviot.com/",
+            "name": "XivIoT",
+            "inLanguage": "es",
+            "publisher": {
+              "@id": "https://xiviot.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://xiviot.com/finanzas/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Suite XivIoT",
+                "item": "https://xiviot.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Finanzas by XivIoT",
+                "item": "https://xiviot.com/finanzas/"
+              }
+            ]
+          },
+          {
             "@type": "WebApplication",
+            "@id": "https://xiviot.com/finanzas/#webapp",
             "name": "Finanzas by XivIoT",
             "alternateName": "Finanzas XivIoT",
-            "url": "https://xivitoo.github.io/finanzas/",
+            "url": "https://xiviot.com/finanzas/",
+            "isPartOf": {
+              "@id": "https://xiviot.com/#website"
+            },
             "applicationCategory": "FinanceApplication",
             "operatingSystem": "All",
             "inLanguage": "es",
             "browserRequirements": "Requiere JavaScript e IndexedDB.",
-            "description": "Controla tu presupuesto diario, semanal y mensual sin cuentas ni registros, y reparte gastos compartidos al instante con Finanzas by XivIoT.",
-            "image": "https://xivitoo.github.io/finanzas/pwa-512x512.png",
+            "description": "Controla tu presupuesto diario, semanal y mensual, sigue la bolsa en tiempo real y reparte gastos en grupo sin registro con Finanzas by XivIoT.",
+            "image": "https://xiviot.com/finanzas/pwa-512x512.png",
+            "screenshot": "https://xiviot.com/finanzas/pwa-512x512.png",
             "author": {
-              "@type": "Organization",
-              "name": "XivIoT"
+              "@id": "https://xiviot.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://xiviot.com/#organization"
             },
             "offers": {
               "@type": "Offer",
@@ -93,6 +152,7 @@
             "featureList": [
               "Presupuesto personal dinámico por día, semana y mes",
               "Almacenamiento privado Local-First en IndexedDB sin registro",
+              "Bolsa en tiempo real con calculadora de ganancia neta y comisiones",
               "Control de ingresos, gastos fijos, suscripciones y ahorro objetivo",
               "Salas de cuentas claras compartidas por enlace único",
               "Exportación e importación de copia de seguridad en JSON",
@@ -101,13 +161,14 @@
           },
           {
             "@type": "FAQPage",
+            "@id": "https://xiviot.com/finanzas/#faq",
             "mainEntity": [
               {
                 "@type": "Question",
                 "name": "¿Necesito crear una cuenta para usar Finanzas by XivIoT?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "No. Finanzas by XivIoT funciona sin registros ni contraseñas. Tu presupuesto personal se guarda localmente en tu dispositivo mediante IndexedDB."
+                  "text": "No. Finanzas by XivIoT funciona sin registros ni contraseñas. Tu presupuesto personal y tus posiciones se guardan localmente en tu dispositivo mediante IndexedDB."
                 }
               },
               {
@@ -117,6 +178,14 @@
                   "@type": "Answer",
                   "text": "Puedes crear un grupo y compartir un enlace único para que los participantes añadan gastos y consulten la liquidación mínima sugerida al instante."
                 }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Puedo seguir acciones en bolsa y calcular comisiones en Finanzas by XivIoT?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sí. La sección Bolsa muestra gráficos en tiempo real y calcula en directo tu ganancia o pérdida neta descontando comisiones fijas o porcentuales de compra y venta."
+                }
               }
             ]
           }
@@ -124,7 +193,7 @@
       }
     </script>
 
-    <!-- Tema inicial y URL canónica dinámica -->
+    <!-- Tema inicial -->
     <script>
       (function () {
         try {
@@ -136,11 +205,6 @@
           } else {
             document.documentElement.classList.remove('dark');
           }
-          var currentUrl = window.location.origin + window.location.pathname;
-          var canonicalEl = document.querySelector('link[rel="canonical"]');
-          if (canonicalEl) canonicalEl.setAttribute('href', currentUrl);
-          var ogUrlEl = document.querySelector('meta[property="og:url"]');
-          if (ogUrlEl) ogUrlEl.setAttribute('content', currentUrl);
         } catch (e) {}
       })();
     </script>
@@ -160,7 +224,7 @@
             </span>
           </div>
           <a
-            href="https://xivitoo.github.io/"
+            href="https://xiviot.com/"
             aria-label="Volver a la Suite"
             class="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-xl border border-neutral-200 bg-neutral-50 text-neutral-800 hover:bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-700 text-xs font-semibold whitespace-nowrap shrink-0"
           >
@@ -187,7 +251,7 @@
         <header class="flex items-center justify-between gap-2 pb-4 border-b border-neutral-200 dark:border-neutral-800">
           <strong class="text-sm font-bold">Finanzas by XivIoT</strong>
           <a
-            href="https://xivitoo.github.io/"
+            href="https://xiviot.com/"
             aria-label="Volver a la Suite"
             class="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-xl border border-neutral-200 bg-neutral-50 text-neutral-800 hover:bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-700 text-xs font-semibold whitespace-nowrap"
           >
@@ -207,9 +271,9 @@
             <span>Volver a la Suite</span>
           </a>
         </header>
-        <h1>Finanzas by XivIoT – Presupuesto Personal y Gastos Compartidos</h1>
+        <h1>Finanzas by XivIoT – Presupuesto Personal, Bolsa y Gastos Compartidos</h1>
         <p>
-          Controla tu presupuesto diario, semanal y mensual sin cuentas ni registros, y reparte gastos compartidos en grupo al instante con Finanzas by XivIoT.
+          Controla tu presupuesto diario, semanal y mensual sin cuentas ni registros, sigue cotizaciones de bolsa con cálculo neto tras comisiones y reparte gastos compartidos en grupo al instante con Finanzas by XivIoT.
         </p>
         <p>Activa JavaScript para utilizar la aplicación web progresiva Finanzas by XivIoT.</p>
       </main>

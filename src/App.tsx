@@ -167,7 +167,7 @@ export default function App() {
         ? `${activeGroupTitle} · Finanzas by XivIoT`
         : activeWorkspaceView === 'bolsa'
           ? 'Bolsa en tiempo real · Finanzas by XivIoT'
-          : 'Finanzas by XivIoT – Presupuesto y Gastos en Grupo';
+          : 'Finanzas by XivIoT – Presupuesto, Bolsa y Gastos';
   }, [activeWorkspaceView, activeGroupTitle]);
 
   // Navigation handlers

@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://xivitoo.github.io/finanzas/sitemap.xml
+Sitemap: https://xiviot.com/finanzas/sitemap.xml
+Host: https://xiviot.com

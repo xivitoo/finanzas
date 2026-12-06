@@ -18,7 +18,7 @@ export default defineConfig(() => {
           id: './',
           name: 'Finanzas by XivIoT',
           short_name: 'Finanzas by XivIoT',
-          description: 'Controla tu presupuesto diario, semanal y mensual sin cuentas ni registros, y reparte gastos compartidos al instante con Finanzas by XivIoT.',
+          description: 'Controla tu presupuesto diario, semanal y mensual, sigue la bolsa en tiempo real y reparte gastos en grupo sin registro con Finanzas by XivIoT.',
           theme_color: '#0f0f0f',
           background_color: '#0f0f0f',
           display: 'standalone',

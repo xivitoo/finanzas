@@ -1,6 +1,6 @@
 import { IconArrowLeft } from './Icons';
 
-export const SUITE_HOME_URL = 'https://xivitoo.github.io/';
+export const SUITE_HOME_URL = 'https://xiviot.com/';
 
 interface BackToSuiteLinkProps {
   compact?: boolean;

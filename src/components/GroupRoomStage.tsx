@@ -20,7 +20,9 @@ import {
   parseAmountToCents,
 } from '../utils/budgetMath';
 import {
+  IconAlertTriangle,
   IconCheck,
+  IconCheckCircle,
   IconClose,
   IconCopy,
   IconPlus,
@@ -38,6 +40,9 @@ interface GroupRoomStageProps {
   onDeductShareToPersonalBudget: (expense: VariableExpense) => Promise<void>;
   onReturnToPersonal: () => void;
 }
+
+const inputCls =
+  'min-h-[44px] rounded-2xl bg-[var(--md-surface)] border border-[var(--md-outline-variant)]/60 px-3.5 text-sm text-[var(--md-on-surface)] placeholder:text-[var(--md-outline)] focus:outline-none focus:ring-2 focus:ring-[var(--md-primary)] focus:border-transparent';
 
 export function GroupRoomStage({
   groupId,
@@ -100,6 +105,15 @@ export function GroupRoomStage({
     return () => unsubscribe();
   }, [groupId]);
 
+  useEffect(() => {
+    if (!showAddExpense) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowAddExpense(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [showAddExpense]);
+
   const handleSelectIdentity = (name: string) => {
     setIdentity(name);
     setLocalIdentityForGroup(groupId, name);
@@ -158,9 +172,10 @@ export function GroupRoomStage({
 
   const openExpenseForm = () => {
     if (!group) return;
-    const defaultPayer = identity && group.participants.includes(identity)
-      ? identity
-      : group.participants[0] ?? '';
+    const defaultPayer =
+      identity && group.participants.includes(identity)
+        ? identity
+        : group.participants[0] ?? '';
     setExpDesc('');
     setExpAmountRaw('');
     setExpPaidBy(defaultPayer);
@@ -292,8 +307,8 @@ export function GroupRoomStage({
 
   if (loading) {
     return (
-      <div className="rounded-3xl bg-white/95 dark:bg-[#171717]/95 border border-neutral-200 dark:border-neutral-800 p-8 text-center">
-        <p className="text-sm text-neutral-500 dark:text-neutral-400">
+      <div className="rounded-[28px] bg-[var(--md-surface-container-low)] border border-[var(--md-outline-variant)]/45 p-8 text-center">
+        <p className="text-sm text-[var(--md-on-surface-variant)]">
           Cargando sala de grupo...
         </p>
       </div>
@@ -302,17 +317,20 @@ export function GroupRoomStage({
 
   if (loadError || !group) {
     return (
-      <div className="rounded-3xl bg-white/95 dark:bg-[#171717]/95 border border-neutral-200 dark:border-neutral-800 p-8 text-center space-y-4">
-        <h2 className="text-lg font-semibold text-neutral-950 dark:text-neutral-100">
+      <div className="rounded-[28px] bg-[var(--md-surface-container-low)] border border-[var(--md-outline-variant)]/45 p-8 text-center space-y-4">
+        <div className="mx-auto h-12 w-12 rounded-2xl bg-[var(--md-error-container)] text-[var(--md-on-error-container)] flex items-center justify-center">
+          <IconAlertTriangle width={22} height={22} className="w-[22px] h-[22px]" />
+        </div>
+        <h2 className="text-lg font-semibold text-[var(--md-on-surface)]">
           Grupo no encontrado
         </h2>
-        <p className="text-xs text-neutral-500 dark:text-neutral-400">
+        <p className="text-xs text-[var(--md-on-surface-variant)]">
           {loadError || 'Verifica que el enlace único del grupo sea correcto.'}
         </p>
         <button
           type="button"
           onClick={onReturnToPersonal}
-          className="min-h-[44px] px-5 rounded-xl bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 text-sm font-semibold"
+          className="min-h-[44px] px-5 rounded-full bg-[var(--md-secondary)] text-[var(--md-on-secondary)] text-sm font-semibold md-transition hover:opacity-90"
         >
           Volver a Presupuesto Personal
         </button>
@@ -323,14 +341,14 @@ export function GroupRoomStage({
   return (
     <div className="space-y-6">
       {/* Cabecera de sala de grupo */}
-      <section className="rounded-3xl bg-white/95 dark:bg-[#171717]/95 border border-neutral-200 dark:border-neutral-800 p-6 space-y-5">
+      <section className="rounded-[28px] bg-[var(--md-surface-container-low)] border border-[var(--md-outline-variant)]/45 p-6 space-y-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0">
-            <p className="text-xs font-medium text-neutral-500 dark:text-neutral-400 font-tabular">
+            <p className="text-xs font-medium text-[var(--md-on-surface-variant)] font-tabular">
               Grupo compartido · {group.participants.length} participantes · Total{' '}
               {formatCents(totalSpentCents)}
             </p>
-            <h1 className="text-2xl sm:text-3xl font-bold text-neutral-950 dark:text-white tracking-tight mt-1">
+            <h1 className="text-2xl sm:text-3xl font-bold text-[var(--md-on-surface)] tracking-tight mt-1">
               {group.title}
             </h1>
           </div>
@@ -339,26 +357,30 @@ export function GroupRoomStage({
             <button
               type="button"
               onClick={handleCopyLink}
-              className="min-h-[44px] px-3.5 rounded-xl bg-neutral-100 dark:bg-[#1c1c1c] border border-neutral-200 dark:border-neutral-800 text-xs font-semibold text-neutral-950 dark:text-neutral-100 flex items-center gap-2 hover:bg-neutral-200 dark:hover:bg-neutral-800 transition active:scale-[0.98]"
+              className="min-h-[44px] px-4 rounded-full bg-[var(--md-surface-container-high)] border border-[var(--md-outline-variant)]/45 text-xs font-semibold text-[var(--md-on-surface)] flex items-center gap-2 hover:bg-[var(--md-surface-container-highest)] md-transition active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]"
             >
-              {copiedLink ? <IconCheck className="w-4 h-4" /> : <IconCopy className="w-4 h-4" />}
+              {copiedLink ? (
+                <IconCheck width={16} height={16} className="w-4 h-4 text-[var(--md-success)]" />
+              ) : (
+                <IconCopy width={16} height={16} className="w-4 h-4" />
+              )}
               {copiedLink ? 'Enlace copiado' : 'Copiar enlace'}
             </button>
             <button
               type="button"
               onClick={handleShareWhatsAppGroup}
-              className="min-h-[44px] px-3.5 rounded-xl bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 text-xs font-semibold flex items-center gap-2 hover:bg-neutral-800 dark:hover:bg-neutral-200 transition active:scale-[0.98]"
+              className="min-h-[44px] px-4 rounded-full bg-[var(--md-secondary)] text-[var(--md-on-secondary)] text-xs font-semibold flex items-center gap-2 hover:opacity-90 md-transition active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]"
             >
-              <IconShare className="w-4 h-4" />
+              <IconShare width={16} height={16} className="w-4 h-4" />
               WhatsApp
             </button>
           </div>
         </div>
 
         {/* Selección de identidad sin cuenta */}
-        <div className="pt-4 border-t border-neutral-100 dark:border-neutral-800 space-y-2.5">
+        <div className="pt-4 border-t border-[var(--md-outline-variant)]/35 space-y-2.5">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
+            <span className="text-xs font-medium text-[var(--md-on-surface-variant)]">
               {identity
                 ? `Identificado como ${identity} en este dispositivo`
                 : 'Elige quién eres en este grupo'}
@@ -372,10 +394,10 @@ export function GroupRoomStage({
                   key={p}
                   type="button"
                   onClick={() => handleSelectIdentity(p)}
-                  className={`min-h-[44px] px-3.5 rounded-xl text-xs font-semibold transition active:scale-[0.98] whitespace-nowrap shrink-0 ${
+                  className={`min-h-[44px] px-4 rounded-full text-xs font-semibold md-transition active:scale-[0.98] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)] ${
                     selected
-                      ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-950'
-                      : 'bg-neutral-100 dark:bg-[#1c1c1c] text-neutral-700 dark:text-neutral-300 hover:bg-neutral-200 dark:hover:bg-neutral-800'
+                      ? 'bg-[var(--md-secondary-container)] text-[var(--md-on-secondary-container)]'
+                      : 'bg-[var(--md-surface-container)] text-[var(--md-on-surface-variant)] border border-[var(--md-outline-variant)]/40 hover:bg-[var(--md-surface-container-high)] hover:text-[var(--md-on-surface)]'
                   }`}
                 >
                   {p}
@@ -388,37 +410,37 @@ export function GroupRoomStage({
 
       {/* Vista: Gastos */}
       {activeSubTab === 'gastos' && (
-        <section className="rounded-3xl bg-white/95 dark:bg-[#171717]/95 border border-neutral-200 dark:border-neutral-800 overflow-hidden">
-          <div className="px-6 py-4 border-b border-neutral-100 dark:border-neutral-800 flex items-center justify-between gap-3">
+        <section className="rounded-[24px] bg-[var(--md-surface-container-low)] border border-[var(--md-outline-variant)]/45 overflow-hidden">
+          <div className="px-6 py-4 border-b border-[var(--md-outline-variant)]/35 flex items-center justify-between gap-3">
             <div>
-              <h2 className="text-sm font-semibold text-neutral-950 dark:text-neutral-100">
+              <h2 className="text-sm font-semibold text-[var(--md-on-surface)]">
                 Gastos del grupo
               </h2>
-              <p className="text-xs text-neutral-500 dark:text-neutral-400 font-tabular mt-0.5">
+              <p className="text-xs text-[var(--md-on-surface-variant)] font-tabular mt-0.5">
                 {expenses.length} {expenses.length === 1 ? 'movimiento' : 'movimientos'}
               </p>
             </div>
             <button
               type="button"
               onClick={openExpenseForm}
-              className="min-h-[44px] px-4 rounded-xl bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 text-xs font-semibold flex items-center gap-1.5 transition active:scale-[0.98]"
+              className="min-h-[44px] px-4 rounded-full bg-[var(--md-secondary)] text-[var(--md-on-secondary)] hover:opacity-90 text-xs font-semibold flex items-center gap-1.5 md-transition active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]"
             >
-              <IconPlus className="w-4 h-4" />
+              <IconPlus width={16} height={16} className="w-4 h-4" />
               Añadir gasto
             </button>
           </div>
 
           {expenses.length === 0 ? (
             <div className="px-6 py-10 text-center space-y-2">
-              <p className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+              <p className="text-sm font-medium text-[var(--md-on-surface)]">
                 Aún no hay gastos compartidos
               </p>
-              <p className="text-xs text-neutral-500 dark:text-neutral-400">
+              <p className="text-xs text-[var(--md-on-surface-variant)]">
                 Añade el primer gasto y compártelo con el grupo al instante.
               </p>
             </div>
           ) : (
-            <div className="divide-y divide-neutral-100 dark:divide-neutral-800">
+            <div className="divide-y divide-[var(--md-outline-variant)]/30">
               {expenses.map((exp) => {
                 const myShareCents =
                   identity && !exp.isSettlement
@@ -429,13 +451,13 @@ export function GroupRoomStage({
                 return (
                   <div
                     key={exp.id}
-                    className="min-h-[68px] px-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                    className="min-h-[68px] px-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[var(--md-surface-container)] md-transition"
                   >
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm font-medium text-neutral-950 dark:text-neutral-100 truncate">
+                      <p className="text-sm font-medium text-[var(--md-on-surface)] truncate">
                         {exp.description}
                       </p>
-                      <p className="text-xs text-neutral-500 dark:text-neutral-400 font-tabular mt-0.5">
+                      <p className="text-xs text-[var(--md-on-surface-variant)] font-tabular mt-0.5">
                         {formatShortDateES(exp.date)} · Pagó {exp.paidBy} ·{' '}
                         {exp.isSettlement
                           ? `Para ${exp.splitBetween.join(', ')}`
@@ -445,11 +467,11 @@ export function GroupRoomStage({
 
                     <div className="flex items-center justify-between sm:justify-end gap-2 shrink-0">
                       <div className="text-left sm:text-right">
-                        <p className="text-sm font-bold font-tabular text-neutral-950 dark:text-white">
+                        <p className="text-sm font-bold font-tabular text-[var(--md-on-surface)]">
                           {formatCents(exp.amountCents)}
                         </p>
                         {myShareCents > 0 && (
-                          <p className="text-[11px] font-tabular text-neutral-500 dark:text-neutral-400">
+                          <p className="text-[11px] font-tabular text-[var(--md-on-surface-variant)]">
                             Tu parte: {formatCents(myShareCents)}
                           </p>
                         )}
@@ -471,14 +493,15 @@ export function GroupRoomStage({
                               createdAt: new Date().toISOString(),
                             })
                           }
-                          className="min-h-[44px] px-3 rounded-xl bg-neutral-100 dark:bg-[#1c1c1c] border border-neutral-200 dark:border-neutral-800 text-[11px] font-semibold text-neutral-900 dark:text-neutral-100 hover:bg-neutral-200 dark:hover:bg-neutral-800 transition whitespace-nowrap"
+                          className="min-h-[44px] px-3.5 rounded-full bg-[var(--md-surface-container-high)] border border-[var(--md-outline-variant)]/45 text-[11px] font-semibold text-[var(--md-on-surface)] hover:bg-[var(--md-surface-container-highest)] md-transition whitespace-nowrap"
                         >
                           Descontar mi parte
                         </button>
                       )}
 
                       {alreadyDeducted && (
-                        <span className="text-[11px] text-neutral-400 px-2">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--md-success)] px-2 whitespace-nowrap">
+                          <IconCheckCircle width={14} height={14} className="w-3.5 h-3.5 shrink-0" />
                           En tu presupuesto
                         </span>
                       )}
@@ -486,10 +509,10 @@ export function GroupRoomStage({
                       <button
                         type="button"
                         onClick={() => deleteGroupExpense(groupId, exp.id)}
-                        className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-neutral-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition"
+                        className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full text-[var(--md-on-surface-variant)] hover:text-[var(--md-error)] hover:bg-[var(--md-error-container)]/50 md-transition"
                         aria-label={`Eliminar ${exp.description}`}
                       >
-                        <IconTrash className="w-4 h-4" />
+                        <IconTrash width={16} height={16} className="w-4 h-4" />
                       </button>
                     </div>
                   </div>
@@ -503,40 +526,41 @@ export function GroupRoomStage({
       {/* Vista: Liquidación */}
       {activeSubTab === 'liquidacion' && (
         <div className="space-y-6">
-          <section className="rounded-3xl bg-white/95 dark:bg-[#171717]/95 border border-neutral-200 dark:border-neutral-800 overflow-hidden">
-            <div className="px-6 py-4 border-b border-neutral-100 dark:border-neutral-800 flex flex-wrap items-center justify-between gap-3">
+          <section className="rounded-[24px] bg-[var(--md-surface-container-low)] border border-[var(--md-outline-variant)]/45 overflow-hidden">
+            <div className="px-6 py-4 border-b border-[var(--md-outline-variant)]/35 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="text-sm font-semibold text-neutral-950 dark:text-neutral-100">
+                <h2 className="text-sm font-semibold text-[var(--md-on-surface)]">
                   Transferencias mínimas sugeridas
                 </h2>
-                <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
+                <p className="text-xs text-[var(--md-on-surface-variant)] mt-0.5">
                   Deudas simplificadas al menor número posible de pagos
                 </p>
               </div>
               <button
                 type="button"
                 onClick={handleShareWhatsAppSettlement}
-                className="min-h-[44px] px-4 rounded-xl bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 text-xs font-semibold flex items-center gap-2 transition active:scale-[0.98]"
+                className="min-h-[44px] px-4 rounded-full bg-[var(--md-secondary)] text-[var(--md-on-secondary)] text-xs font-semibold flex items-center gap-2 hover:opacity-90 md-transition active:scale-[0.98]"
               >
-                <IconShare className="w-4 h-4" />
+                <IconShare width={16} height={16} className="w-4 h-4" />
                 Enviar por WhatsApp
               </button>
             </div>
 
             {settlements.length === 0 ? (
-              <div className="px-6 py-10 text-center">
-                <p className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+              <div className="px-6 py-10 text-center flex flex-col items-center gap-2">
+                <IconCheckCircle width={22} height={22} className="w-[22px] h-[22px] text-[var(--md-success)]" />
+                <p className="text-sm font-medium text-[var(--md-on-surface)]">
                   Cuentas al día. No hay deudas pendientes.
                 </p>
               </div>
             ) : (
-              <div className="divide-y divide-neutral-100 dark:divide-neutral-800">
+              <div className="divide-y divide-[var(--md-outline-variant)]/30">
                 {settlements.map((t, idx) => (
                   <div
                     key={`${t.from}-${t.to}-${idx}`}
                     className="min-h-[64px] px-6 py-3 flex items-center justify-between gap-3"
                   >
-                    <p className="text-sm text-neutral-950 dark:text-neutral-100">
+                    <p className="text-sm text-[var(--md-on-surface)]">
                       <span className="font-semibold">{t.from}</span> paga{' '}
                       <span className="font-bold font-tabular">{formatCents(t.amountCents)}</span>{' '}
                       a <span className="font-semibold">{t.to}</span>
@@ -544,7 +568,7 @@ export function GroupRoomStage({
                     <button
                       type="button"
                       onClick={() => handleSettleDebt(t.from, t.to, t.amountCents)}
-                      className="min-h-[44px] px-4 rounded-xl bg-neutral-100 dark:bg-[#1c1c1c] border border-neutral-200 dark:border-neutral-800 text-xs font-semibold text-neutral-950 dark:text-white hover:bg-neutral-200 dark:hover:bg-neutral-800 transition shrink-0 active:scale-[0.98]"
+                      className="min-h-[44px] px-4 rounded-full bg-[var(--md-secondary-container)] text-[var(--md-on-secondary-container)] text-xs font-semibold hover:opacity-90 md-transition shrink-0 active:scale-[0.98]"
                     >
                       Saldar
                     </button>
@@ -554,13 +578,13 @@ export function GroupRoomStage({
             )}
           </section>
 
-          <section className="rounded-3xl bg-white/95 dark:bg-[#171717]/95 border border-neutral-200 dark:border-neutral-800 overflow-hidden">
-            <div className="px-6 py-4 border-b border-neutral-100 dark:border-neutral-800">
-              <h2 className="text-sm font-semibold text-neutral-950 dark:text-neutral-100">
+          <section className="rounded-[24px] bg-[var(--md-surface-container-low)] border border-[var(--md-outline-variant)]/45 overflow-hidden">
+            <div className="px-6 py-4 border-b border-[var(--md-outline-variant)]/35">
+              <h2 className="text-sm font-semibold text-[var(--md-on-surface)]">
                 Balance neto por participante
               </h2>
             </div>
-            <div className="divide-y divide-neutral-100 dark:divide-neutral-800">
+            <div className="divide-y divide-[var(--md-outline-variant)]/30">
               {(() => {
                 const maxAbsBalance = Math.max(
                   1,
@@ -576,17 +600,15 @@ export function GroupRoomStage({
                       className="min-h-[60px] px-6 py-3 flex items-center justify-between gap-4"
                     >
                       <div className="min-w-0 flex-1 space-y-1.5">
-                        <span className="block text-sm font-medium text-neutral-950 dark:text-neutral-100 truncate">
+                        <span className="block text-sm font-medium text-[var(--md-on-surface)] truncate">
                           {p} {identity === p ? '(Tú)' : ''}
                         </span>
-                        <div className="h-1.5 w-full max-w-[180px] rounded-full bg-neutral-100 dark:bg-neutral-800 overflow-hidden">
+                        <div className="h-1.5 w-full max-w-[180px] rounded-full bg-[var(--md-surface-container-highest)] overflow-hidden">
                           {barPct > 0 && (
                             <div
                               style={{ width: `${barPct}%` }}
                               className={`h-full rounded-full transition-all duration-300 ${
-                                bal < 0
-                                  ? 'bg-red-600 dark:bg-red-400'
-                                  : 'bg-neutral-900 dark:bg-white'
+                                bal < 0 ? 'bg-[var(--md-error)]' : 'bg-[var(--md-success)]'
                               }`}
                             />
                           )}
@@ -595,8 +617,10 @@ export function GroupRoomStage({
                       <span
                         className={`text-sm font-bold font-tabular shrink-0 ${
                           bal < 0
-                            ? 'text-red-600 dark:text-red-400'
-                            : 'text-neutral-950 dark:text-white'
+                            ? 'text-[var(--md-error)]'
+                            : bal > 0
+                              ? 'text-[var(--md-success)]'
+                              : 'text-[var(--md-on-surface-variant)]'
                         }`}
                       >
                         {formatCents(bal, true)}
@@ -612,14 +636,14 @@ export function GroupRoomStage({
 
       {/* Vista: Participantes */}
       {activeSubTab === 'participantes' && (
-        <section className="rounded-3xl bg-white/95 dark:bg-[#171717]/95 border border-neutral-200 dark:border-neutral-800 overflow-hidden">
-          <div className="px-6 py-4 border-b border-neutral-100 dark:border-neutral-800">
-            <h2 className="text-sm font-semibold text-neutral-950 dark:text-neutral-100">
+        <section className="rounded-[24px] bg-[var(--md-surface-container-low)] border border-[var(--md-outline-variant)]/45 overflow-hidden">
+          <div className="px-6 py-4 border-b border-[var(--md-outline-variant)]/35">
+            <h2 className="text-sm font-semibold text-[var(--md-on-surface)]">
               Participantes del grupo
             </h2>
           </div>
 
-          <div className="p-6 border-b border-neutral-100 dark:border-neutral-800">
+          <div className="p-6 border-b border-[var(--md-outline-variant)]/35">
             <form onSubmit={handleAddParticipant} className="flex gap-2">
               <input
                 type="text"
@@ -627,19 +651,19 @@ export function GroupRoomStage({
                 value={newParticipant}
                 onChange={(e) => setNewParticipant(e.target.value)}
                 maxLength={50}
-                className="flex-1 min-h-[44px] rounded-xl bg-neutral-50 dark:bg-[#0f0f0f] border border-neutral-200 dark:border-neutral-800 px-3.5 text-sm text-neutral-950 dark:text-white"
+                className={`flex-1 ${inputCls}`}
               />
               <button
                 type="submit"
                 disabled={addingParticipant}
-                className="min-h-[44px] px-4 rounded-xl bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 text-xs font-semibold transition active:scale-[0.98]"
+                className="min-h-[44px] px-5 rounded-full bg-[var(--md-secondary)] text-[var(--md-on-secondary)] text-xs font-semibold md-transition active:scale-[0.98] disabled:opacity-50"
               >
                 Añadir
               </button>
             </form>
           </div>
 
-          <div className="divide-y divide-neutral-100 dark:divide-neutral-800">
+          <div className="divide-y divide-[var(--md-outline-variant)]/30">
             {group.participants.map((p) => {
               const paid = expenses
                 .filter((e) => !e.isSettlement && e.paidBy === p)
@@ -652,18 +676,20 @@ export function GroupRoomStage({
                   className="min-h-[62px] px-6 py-3 flex items-center justify-between gap-3"
                 >
                   <div>
-                    <p className="text-sm font-medium text-neutral-950 dark:text-neutral-100">
+                    <p className="text-sm font-medium text-[var(--md-on-surface)]">
                       {p} {identity === p ? '· Tú' : ''}
                     </p>
-                    <p className="text-xs text-neutral-500 dark:text-neutral-400 font-tabular">
+                    <p className="text-xs text-[var(--md-on-surface-variant)] font-tabular">
                       Total pagado: {formatCents(paid)}
                     </p>
                   </div>
                   <span
                     className={`text-sm font-bold font-tabular ${
                       bal < 0
-                        ? 'text-red-600 dark:text-red-400'
-                        : 'text-neutral-950 dark:text-white'
+                        ? 'text-[var(--md-error)]'
+                        : bal > 0
+                          ? 'text-[var(--md-success)]'
+                          : 'text-[var(--md-on-surface-variant)]'
                     }`}
                   >
                     {formatCents(bal, true)}
@@ -678,30 +704,36 @@ export function GroupRoomStage({
       {/* Modal para añadir gasto al grupo */}
       {showAddExpense && (
         <div
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-neutral-950/40 dark:bg-black/70 backdrop-blur-sm p-0 sm:p-4"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[var(--md-scrim)] backdrop-blur-sm p-0 sm:p-4"
           role="dialog"
           aria-modal="true"
           aria-label="Añadir gasto al grupo"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setShowAddExpense(false);
+          }}
         >
-          <div className="w-full sm:max-w-lg max-h-[90dvh] flex flex-col rounded-t-3xl sm:rounded-3xl bg-neutral-50/98 dark:bg-[#0f0f0f]/98 backdrop-blur-md border-t sm:border border-neutral-200 dark:border-neutral-800 shadow-2xl overflow-hidden">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-neutral-200 dark:border-neutral-800 shrink-0">
-              <h2 className="text-lg font-semibold text-neutral-950 dark:text-neutral-100">
+          <div className="w-full sm:max-w-lg max-h-[90dvh] flex flex-col rounded-t-[28px] sm:rounded-[28px] bg-[var(--md-surface-container-low)] border-t sm:border border-[var(--md-outline-variant)]/50 shadow-xl overflow-hidden">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--md-outline-variant)]/35 shrink-0">
+              <h2 className="text-lg font-semibold text-[var(--md-on-surface)]">
                 Añadir gasto en {group.title}
               </h2>
               <button
                 type="button"
                 onClick={() => setShowAddExpense(false)}
-                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-neutral-500 hover:text-neutral-950 dark:hover:text-white"
+                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)] hover:bg-[var(--md-surface-container-high)]"
                 aria-label="Cerrar"
               >
-                <IconClose className="w-5 h-5" />
+                <IconClose width={20} height={20} className="w-5 h-5" />
               </button>
             </div>
 
-            <form onSubmit={handleAddExpenseSubmit} className="native-scroll p-6 space-y-5 pb-safe">
+            <form
+              onSubmit={handleAddExpenseSubmit}
+              className="native-scroll overflow-y-auto p-6 space-y-5 pb-safe"
+            >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-neutral-500 dark:text-neutral-400 mb-1.5">
+                  <label className="block text-xs font-medium text-[var(--md-on-surface-variant)] mb-1.5">
                     Concepto
                   </label>
                   <input
@@ -711,11 +743,11 @@ export function GroupRoomStage({
                     onChange={(e) => setExpDesc(e.target.value)}
                     maxLength={100}
                     autoFocus
-                    className="w-full min-h-[44px] rounded-xl bg-white dark:bg-[#171717] border border-neutral-200 dark:border-neutral-800 px-3.5 text-sm text-neutral-950 dark:text-white"
+                    className={`w-full ${inputCls}`}
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-neutral-500 dark:text-neutral-400 mb-1.5">
+                  <label className="block text-xs font-medium text-[var(--md-on-surface-variant)] mb-1.5">
                     Importe total (€)
                   </label>
                   <input
@@ -724,20 +756,20 @@ export function GroupRoomStage({
                     placeholder="0,00"
                     value={expAmountRaw}
                     onChange={(e) => setExpAmountRaw(e.target.value)}
-                    className="w-full min-h-[44px] rounded-xl bg-white dark:bg-[#171717] border border-neutral-200 dark:border-neutral-800 px-3.5 text-sm font-bold font-tabular text-neutral-950 dark:text-white"
+                    className={`w-full font-bold font-tabular ${inputCls}`}
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-neutral-500 dark:text-neutral-400 mb-1.5">
+                  <label className="block text-xs font-medium text-[var(--md-on-surface-variant)] mb-1.5">
                     Pagado por
                   </label>
                   <select
                     value={expPaidBy}
                     onChange={(e) => setExpPaidBy(e.target.value)}
-                    className="w-full min-h-[44px] rounded-xl bg-white dark:bg-[#171717] border border-neutral-200 dark:border-neutral-800 px-3 text-sm text-neutral-950 dark:text-white"
+                    className={`w-full ${inputCls}`}
                   >
                     {group.participants.map((p) => (
                       <option key={p} value={p}>
@@ -747,31 +779,31 @@ export function GroupRoomStage({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-neutral-500 dark:text-neutral-400 mb-1.5">
+                  <label className="block text-xs font-medium text-[var(--md-on-surface-variant)] mb-1.5">
                     Fecha
                   </label>
                   <input
                     type="date"
                     value={expDate}
                     onChange={(e) => setExpDate(e.target.value)}
-                    className="w-full min-h-[44px] rounded-xl bg-white dark:bg-[#171717] border border-neutral-200 dark:border-neutral-800 px-3 text-sm font-tabular text-neutral-950 dark:text-white"
+                    className={`w-full font-tabular ${inputCls}`}
                   />
                 </div>
               </div>
 
               <div className="space-y-3">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <span className="text-xs font-medium text-[var(--md-on-surface-variant)]">
                     Reparto entre participantes
                   </span>
-                  <div className="inline-flex rounded-xl p-1 bg-neutral-200/70 dark:bg-[#171717]">
+                  <div className="inline-flex rounded-full p-1 bg-[var(--md-surface-container-high)]">
                     <button
                       type="button"
                       onClick={() => setExpSplitMode('equal')}
-                      className={`min-h-[36px] px-3 rounded-lg text-xs font-semibold transition ${
+                      className={`min-h-[36px] px-3.5 rounded-full text-xs font-semibold md-transition ${
                         expSplitMode === 'equal'
-                          ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-950'
-                          : 'text-neutral-600 dark:text-neutral-400'
+                          ? 'bg-[var(--md-secondary-container)] text-[var(--md-on-secondary-container)]'
+                          : 'text-[var(--md-on-surface-variant)]'
                       }`}
                     >
                       Partes iguales
@@ -779,10 +811,10 @@ export function GroupRoomStage({
                     <button
                       type="button"
                       onClick={() => setExpSplitMode('custom')}
-                      className={`min-h-[36px] px-3 rounded-lg text-xs font-semibold transition ${
+                      className={`min-h-[36px] px-3.5 rounded-full text-xs font-semibold md-transition ${
                         expSplitMode === 'custom'
-                          ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-950'
-                          : 'text-neutral-600 dark:text-neutral-400'
+                          ? 'bg-[var(--md-secondary-container)] text-[var(--md-on-secondary-container)]'
+                          : 'text-[var(--md-on-surface-variant)]'
                       }`}
                     >
                       Personalizado
@@ -799,10 +831,10 @@ export function GroupRoomStage({
                           key={p}
                           type="button"
                           onClick={() => toggleSplitParticipant(p)}
-                          className={`min-h-[44px] px-3.5 rounded-xl text-xs font-semibold transition ${
+                          className={`min-h-[44px] px-4 rounded-full text-xs font-semibold md-transition ${
                             active
-                              ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-950'
-                              : 'bg-white dark:bg-[#171717] text-neutral-600 dark:text-neutral-400 border border-neutral-200 dark:border-neutral-800'
+                              ? 'bg-[var(--md-secondary-container)] text-[var(--md-on-secondary-container)]'
+                              : 'bg-[var(--md-surface-container)] text-[var(--md-on-surface-variant)] border border-[var(--md-outline-variant)]/45'
                           }`}
                         >
                           {p}
@@ -811,10 +843,10 @@ export function GroupRoomStage({
                     })}
                   </div>
                 ) : (
-                  <div className="divide-y divide-neutral-200 dark:divide-neutral-800 rounded-2xl bg-white dark:bg-[#171717] border border-neutral-200 dark:border-neutral-800 px-4">
+                  <div className="divide-y divide-[var(--md-outline-variant)]/30 rounded-2xl bg-[var(--md-surface-container)] border border-[var(--md-outline-variant)]/40 px-4">
                     {group.participants.map((p) => (
                       <div key={p} className="py-2.5 flex items-center justify-between gap-3">
-                        <span className="text-sm text-neutral-950 dark:text-neutral-100">{p}</span>
+                        <span className="text-sm text-[var(--md-on-surface)]">{p}</span>
                         <input
                           type="text"
                           inputMode="decimal"
@@ -823,7 +855,7 @@ export function GroupRoomStage({
                           onChange={(e) =>
                             setExpCustomSharesRaw((prev) => ({ ...prev, [p]: e.target.value }))
                           }
-                          className="w-28 min-h-[40px] rounded-xl bg-neutral-50 dark:bg-[#0f0f0f] border border-neutral-200 dark:border-neutral-800 px-3 text-right text-sm font-tabular text-neutral-950 dark:text-white"
+                          className="w-28 min-h-[40px] rounded-xl bg-[var(--md-surface)] border border-[var(--md-outline-variant)]/55 px-3 text-right text-sm font-tabular text-[var(--md-on-surface)] focus:outline-none focus:ring-2 focus:ring-[var(--md-primary)]"
                         />
                       </div>
                     ))}
@@ -832,12 +864,12 @@ export function GroupRoomStage({
               </div>
 
               {identity && (
-                <label className="flex items-center justify-between gap-3 rounded-2xl bg-white dark:bg-[#171717] border border-neutral-200 dark:border-neutral-800 p-4 cursor-pointer">
+                <label className="flex items-center justify-between gap-3 rounded-2xl bg-[var(--md-surface-container)] border border-[var(--md-outline-variant)]/40 p-4 cursor-pointer">
                   <div className="min-w-0">
-                    <p className="text-sm font-medium text-neutral-950 dark:text-neutral-100">
+                    <p className="text-sm font-medium text-[var(--md-on-surface)]">
                       Descontar mi parte de mi presupuesto personal
                     </p>
-                    <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                    <p className="text-xs text-[var(--md-on-surface-variant)]">
                       Se añadirá automáticamente la parte de {identity} a tus gastos variables
                     </p>
                   </div>
@@ -845,19 +877,22 @@ export function GroupRoomStage({
                     type="checkbox"
                     checked={deductPersonal}
                     onChange={(e) => setDeductPersonal(e.target.checked)}
-                    className="h-5 w-5 accent-neutral-900 dark:accent-white shrink-0"
+                    className="h-5 w-5 accent-[var(--md-secondary)] shrink-0"
                   />
                 </label>
               )}
 
               {expError && (
-                <p className="text-xs font-medium text-red-600 dark:text-red-400">{expError}</p>
+                <p className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--md-error)]">
+                  <IconAlertTriangle width={14} height={14} className="w-3.5 h-3.5 shrink-0" />
+                  {expError}
+                </p>
               )}
 
               <button
                 type="submit"
                 disabled={savingExp}
-                className="w-full min-h-[48px] rounded-xl bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 font-semibold text-sm transition active:scale-[0.98] disabled:opacity-50"
+                className="w-full min-h-[48px] rounded-full bg-[var(--md-secondary)] text-[var(--md-on-secondary)] font-semibold text-sm md-transition hover:opacity-90 active:scale-[0.98] disabled:opacity-50"
               >
                 {savingExp ? 'Guardando...' : 'Guardar gasto compartido'}
               </button>

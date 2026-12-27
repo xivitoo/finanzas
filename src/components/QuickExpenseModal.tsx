@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { VariableExpense } from '../types/budget';
 import { getTodayISO, parseAmountToCents } from '../utils/budgetMath';
-import { IconClose } from './Icons';
+import { IconAlertTriangle, IconClose } from './Icons';
 
 const QUICK_CATEGORIES = ['Comida', 'Transporte', 'Ocio', 'Compras', 'Otros'];
 
@@ -82,29 +82,35 @@ export function QuickExpenseModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-neutral-950/40 dark:bg-black/70 backdrop-blur-sm p-0 sm:p-4"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[var(--md-scrim)] backdrop-blur-sm p-0 sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-label={editingExpense ? 'Editar gasto' : 'Apuntar gasto rápido'}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
     >
-      <div className="w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl bg-neutral-50/98 dark:bg-[#0f0f0f]/98 backdrop-blur-md border-t sm:border border-neutral-200 dark:border-neutral-800 shadow-2xl p-6 pb-safe">
+      <div className="w-full sm:max-w-md rounded-t-[28px] sm:rounded-[28px] bg-[var(--md-surface-container-low)] border-t sm:border border-[var(--md-outline-variant)]/50 shadow-xl p-6 pb-safe">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-lg font-semibold text-neutral-950 dark:text-neutral-100">
+          <h2 className="text-lg font-semibold text-[var(--md-on-surface)]">
             {editingExpense ? 'Editar gasto' : 'Apuntar gasto'}
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-neutral-500 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white hover:bg-neutral-200/60 dark:hover:bg-neutral-800 transition active:scale-[0.98]"
+            className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)] hover:bg-[var(--md-surface-container-high)] md-transition"
             aria-label="Cerrar"
           >
-            <IconClose className="w-5 h-5" />
+            <IconClose width={20} height={20} className="w-5 h-5" />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
-            <label htmlFor="quick-amount" className="block text-xs font-medium text-neutral-500 dark:text-neutral-400 mb-2">
+            <label
+              htmlFor="quick-amount"
+              className="block text-xs font-medium text-[var(--md-on-surface-variant)] mb-2"
+            >
               Importe
             </label>
             <div className="relative flex items-center">
@@ -116,16 +122,16 @@ export function QuickExpenseModal({
                 placeholder="0,00"
                 value={amountRaw}
                 onChange={(e) => setAmountRaw(e.target.value)}
-                className="w-full min-h-[64px] rounded-2xl bg-white dark:bg-[#171717] border border-neutral-200 dark:border-neutral-800 px-4 pr-12 text-3xl font-bold font-tabular text-neutral-950 dark:text-white placeholder:text-neutral-300 dark:placeholder:text-neutral-700 focus:outline-none focus:ring-2 focus:ring-neutral-900 dark:focus:ring-white"
+                className="w-full min-h-[64px] rounded-2xl bg-[var(--md-surface)] border border-[var(--md-outline-variant)]/60 px-4 pr-12 text-3xl font-bold font-tabular text-[var(--md-on-surface)] placeholder:text-[var(--md-outline)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--md-primary)] focus:border-transparent"
               />
-              <span className="absolute right-4 text-2xl font-semibold font-tabular text-neutral-400">
+              <span className="absolute right-4 text-2xl font-semibold font-tabular text-[var(--md-outline)]">
                 €
               </span>
             </div>
           </div>
 
           <div>
-            <span className="block text-xs font-medium text-neutral-500 dark:text-neutral-400 mb-2">
+            <span className="block text-xs font-medium text-[var(--md-on-surface-variant)] mb-2">
               Categoría opcional
             </span>
             <div className="flex flex-wrap gap-2">
@@ -136,10 +142,10 @@ export function QuickExpenseModal({
                     key={cat}
                     type="button"
                     onClick={() => setCategory(active ? '' : cat)}
-                    className={`min-h-[44px] px-3.5 rounded-xl text-sm font-medium transition active:scale-[0.98] whitespace-nowrap shrink-0 ${
+                    className={`min-h-[44px] px-4 rounded-full text-sm font-medium md-transition active:scale-[0.98] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)] ${
                       active
-                        ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-950'
-                        : 'bg-white dark:bg-[#171717] text-neutral-700 dark:text-neutral-300 border border-neutral-200 dark:border-neutral-800 hover:bg-neutral-100 dark:hover:bg-neutral-800'
+                        ? 'bg-[var(--md-secondary-container)] text-[var(--md-on-secondary-container)] font-semibold'
+                        : 'bg-[var(--md-surface)] text-[var(--md-on-surface-variant)] border border-[var(--md-outline-variant)]/45 hover:bg-[var(--md-surface-container-high)]'
                     }`}
                   >
                     {cat}
@@ -151,7 +157,10 @@ export function QuickExpenseModal({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label htmlFor="quick-note" className="block text-xs font-medium text-neutral-500 dark:text-neutral-400 mb-1.5">
+              <label
+                htmlFor="quick-note"
+                className="block text-xs font-medium text-[var(--md-on-surface-variant)] mb-1.5"
+              >
                 Nota opcional
               </label>
               <input
@@ -161,11 +170,14 @@ export function QuickExpenseModal({
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 maxLength={100}
-                className="w-full min-h-[44px] rounded-xl bg-white dark:bg-[#171717] border border-neutral-200 dark:border-neutral-800 px-3.5 text-sm text-neutral-950 dark:text-white placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-neutral-900 dark:focus:ring-white"
+                className="w-full min-h-[44px] rounded-2xl bg-[var(--md-surface)] border border-[var(--md-outline-variant)]/60 px-3.5 text-sm text-[var(--md-on-surface)] placeholder:text-[var(--md-outline)] focus:outline-none focus:ring-2 focus:ring-[var(--md-primary)] focus:border-transparent"
               />
             </div>
             <div>
-              <label htmlFor="quick-date" className="block text-xs font-medium text-neutral-500 dark:text-neutral-400 mb-1.5">
+              <label
+                htmlFor="quick-date"
+                className="block text-xs font-medium text-[var(--md-on-surface-variant)] mb-1.5"
+              >
                 Fecha
               </label>
               <input
@@ -173,19 +185,22 @@ export function QuickExpenseModal({
                 type="date"
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full min-h-[44px] rounded-xl bg-white dark:bg-[#171717] border border-neutral-200 dark:border-neutral-800 px-3.5 text-sm font-tabular text-neutral-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-neutral-900 dark:focus:ring-white"
+                className="w-full min-h-[44px] rounded-2xl bg-[var(--md-surface)] border border-[var(--md-outline-variant)]/60 px-3.5 text-sm font-tabular text-[var(--md-on-surface)] focus:outline-none focus:ring-2 focus:ring-[var(--md-primary)] focus:border-transparent"
               />
             </div>
           </div>
 
           {error && (
-            <p className="text-sm text-red-600 dark:text-red-400 font-medium">{error}</p>
+            <p className="inline-flex items-center gap-1.5 text-sm text-[var(--md-error)] font-medium">
+              <IconAlertTriangle width={16} height={16} className="w-4 h-4 shrink-0" />
+              {error}
+            </p>
           )}
 
           <button
             type="submit"
             disabled={saving}
-            className="w-full min-h-[48px] rounded-xl bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 font-semibold text-sm transition active:scale-[0.98] disabled:opacity-50"
+            className="w-full min-h-[48px] rounded-full bg-[var(--md-secondary)] text-[var(--md-on-secondary)] hover:opacity-90 font-semibold text-sm md-transition active:scale-[0.98] disabled:opacity-50"
           >
             {saving ? 'Guardando...' : editingExpense ? 'Guardar cambios' : 'Guardar gasto'}
           </button>

@@ -1,4 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
+import { IconAlertTriangle } from './Icons';
 
 interface Props {
   children: ReactNode;
@@ -29,18 +30,21 @@ export class ErrorBoundary extends Component<Props, State> {
   public render() {
     if (this.state.hasError) {
       return (
-        <div className="h-[100dvh] w-full flex items-center justify-center bg-neutral-100 dark:bg-[#0f0f0f] p-6">
-          <div className="max-w-md w-full rounded-3xl bg-white dark:bg-[#171717] border border-neutral-200 dark:border-neutral-800 p-6 space-y-4 text-center">
-            <h2 className="text-lg font-semibold text-neutral-950 dark:text-white">
+        <div className="h-[100dvh] w-full flex items-center justify-center bg-[var(--md-surface)] p-6">
+          <div className="max-w-md w-full rounded-[28px] bg-[var(--md-surface-container-low)] border border-[var(--md-outline-variant)]/45 p-7 space-y-4 text-center">
+            <div className="mx-auto h-12 w-12 rounded-2xl bg-[var(--md-error-container)] text-[var(--md-on-error-container)] flex items-center justify-center">
+              <IconAlertTriangle width={22} height={22} className="w-[22px] h-[22px]" />
+            </div>
+            <h2 className="text-lg font-semibold text-[var(--md-on-surface)]">
               Algo salió mal
             </h2>
-            <p className="text-xs text-neutral-500 dark:text-neutral-400 break-words">
+            <p className="text-xs text-[var(--md-on-surface-variant)] break-words leading-relaxed">
               {this.state.errorMessage}
             </p>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="min-h-[44px] px-5 rounded-xl bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 text-sm font-semibold"
+              className="min-h-[44px] px-6 rounded-full bg-[var(--md-secondary)] text-[var(--md-on-secondary)] hover:opacity-90 text-sm font-semibold md-transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]"
             >
               Recargar aplicación
             </button>

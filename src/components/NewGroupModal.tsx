@@ -1,13 +1,16 @@
 import { useState } from 'react';
 import { createSharedGroup } from '../services/firebaseService';
 import type { SharedGroup } from '../types/budget';
-import { IconClose, IconPlus, IconTrash } from './Icons';
+import { IconAlertTriangle, IconClose, IconPlus, IconTrash } from './Icons';
 
 interface NewGroupModalProps {
   open: boolean;
   onClose: () => void;
   onCreated: (group: SharedGroup) => Promise<void>;
 }
+
+const inputCls =
+  'min-h-[44px] rounded-2xl bg-[var(--md-surface)] border border-[var(--md-outline-variant)]/60 px-3.5 text-sm text-[var(--md-on-surface)] placeholder:text-[var(--md-outline)] focus:outline-none focus:ring-2 focus:ring-[var(--md-primary)] focus:border-transparent';
 
 export function NewGroupModal({ open, onClose, onCreated }: NewGroupModalProps) {
   const [title, setTitle] = useState('');
@@ -64,31 +67,34 @@ export function NewGroupModal({ open, onClose, onCreated }: NewGroupModalProps) 
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-neutral-950/40 dark:bg-black/70 backdrop-blur-sm p-0 sm:p-4"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[var(--md-scrim)] backdrop-blur-sm p-0 sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-label="Crear grupo de cuentas claras"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
     >
-      <div className="w-full sm:max-w-md max-h-[90dvh] flex flex-col rounded-t-3xl sm:rounded-3xl bg-neutral-50/98 dark:bg-[#0f0f0f]/98 backdrop-blur-md border-t sm:border border-neutral-200 dark:border-neutral-800 shadow-2xl overflow-hidden">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-neutral-200 dark:border-neutral-800 shrink-0">
-          <h2 className="text-lg font-semibold text-neutral-950 dark:text-neutral-100">
+      <div className="w-full sm:max-w-md max-h-[90dvh] flex flex-col rounded-t-[28px] sm:rounded-[28px] bg-[var(--md-surface-container-low)] border-t sm:border border-[var(--md-outline-variant)]/50 shadow-xl overflow-hidden">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--md-outline-variant)]/35 shrink-0">
+          <h2 className="text-lg font-semibold text-[var(--md-on-surface)]">
             Nuevo grupo compartido
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-neutral-500 hover:text-neutral-950 dark:hover:text-white"
+            className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)] hover:bg-[var(--md-surface-container-high)]"
             aria-label="Cerrar"
           >
-            <IconClose className="w-5 h-5" />
+            <IconClose width={20} height={20} className="w-5 h-5" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="native-scroll p-6 space-y-5 pb-safe">
+        <form onSubmit={handleSubmit} className="native-scroll overflow-y-auto p-6 space-y-5 pb-safe">
           <div>
             <label
               htmlFor="group-title"
-              className="block text-xs font-medium text-neutral-500 dark:text-neutral-400 mb-1.5"
+              className="block text-xs font-medium text-[var(--md-on-surface-variant)] mb-1.5"
             >
               Nombre del grupo
             </label>
@@ -100,21 +106,21 @@ export function NewGroupModal({ open, onClose, onCreated }: NewGroupModalProps) 
               onChange={(e) => setTitle(e.target.value)}
               maxLength={80}
               autoFocus
-              className="w-full min-h-[44px] rounded-xl bg-white dark:bg-[#171717] border border-neutral-200 dark:border-neutral-800 px-3.5 text-sm text-neutral-950 dark:text-white"
+              className={`w-full ${inputCls}`}
             />
           </div>
 
           <div className="space-y-2.5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
+              <span className="text-xs font-medium text-[var(--md-on-surface-variant)]">
                 Participantes
               </span>
               <button
                 type="button"
                 onClick={handleAddRow}
-                className="min-h-[40px] px-3 rounded-xl text-xs font-semibold text-neutral-900 dark:text-neutral-100 hover:bg-neutral-200/60 dark:hover:bg-neutral-800 flex items-center gap-1"
+                className="min-h-[40px] px-3.5 rounded-full text-xs font-semibold text-[var(--md-secondary)] hover:bg-[var(--md-surface-container-high)] flex items-center gap-1"
               >
-                <IconPlus className="w-4 h-4" />
+                <IconPlus width={16} height={16} className="w-4 h-4" />
                 Añadir persona
               </button>
             </div>
@@ -128,16 +134,16 @@ export function NewGroupModal({ open, onClose, onCreated }: NewGroupModalProps) 
                     value={p}
                     onChange={(e) => handleParticipantChange(idx, e.target.value)}
                     maxLength={50}
-                    className="flex-1 min-h-[44px] rounded-xl bg-white dark:bg-[#171717] border border-neutral-200 dark:border-neutral-800 px-3.5 text-sm text-neutral-950 dark:text-white"
+                    className={`flex-1 ${inputCls}`}
                   />
                   {participants.length > 2 && (
                     <button
                       type="button"
                       onClick={() => handleRemoveRow(idx)}
-                      className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-neutral-400 hover:text-red-600 dark:hover:text-red-400"
+                      className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full text-[var(--md-on-surface-variant)] hover:text-[var(--md-error)] hover:bg-[var(--md-error-container)]/50"
                       aria-label="Quitar participante"
                     >
-                      <IconTrash className="w-4 h-4" />
+                      <IconTrash width={16} height={16} className="w-4 h-4" />
                     </button>
                   )}
                 </div>
@@ -145,16 +151,21 @@ export function NewGroupModal({ open, onClose, onCreated }: NewGroupModalProps) 
             </div>
           </div>
 
-          <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
-            Se generará un enlace único privado (#/g/uuid) para compartirlo sin que nadie necesite cuenta ni contraseña.
+          <p className="text-xs text-[var(--md-on-surface-variant)] leading-relaxed">
+            Se generará un enlace único privado (<span className="font-code">#/g/uuid</span>) para compartirlo sin que nadie necesite cuenta ni contraseña.
           </p>
 
-          {error && <p className="text-xs font-medium text-red-600 dark:text-red-400">{error}</p>}
+          {error && (
+            <p className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--md-error)]">
+              <IconAlertTriangle width={14} height={14} className="w-3.5 h-3.5 shrink-0" />
+              {error}
+            </p>
+          )}
 
           <button
             type="submit"
             disabled={creating}
-            className="w-full min-h-[48px] rounded-xl bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 font-semibold text-sm transition active:scale-[0.98] disabled:opacity-50"
+            className="w-full min-h-[48px] rounded-full bg-[var(--md-secondary)] text-[var(--md-on-secondary)] font-semibold text-sm md-transition hover:opacity-90 active:scale-[0.98] disabled:opacity-50"
           >
             {creating ? 'Creando enlace único...' : 'Crear grupo y abrir sala'}
           </button>

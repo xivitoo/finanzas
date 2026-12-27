@@ -13,14 +13,16 @@ export default defineConfig(() => {
       tailwindcss(),
       VitePWA({
         registerType: 'autoUpdate',
+        manifestFilename: 'manifest.json',
+        filename: 'finanzas-sw.js',
         includeManifestIcons: false,
         manifest: {
           id: './',
           name: 'Finanzas by XivIoT',
-          short_name: 'Finanzas by XivIoT',
+          short_name: 'Finanzas',
           description: 'Controla tu presupuesto diario, semanal y mensual, sigue la bolsa en tiempo real y reparte gastos en grupo sin registro con Finanzas by XivIoT.',
-          theme_color: '#0f0f0f',
-          background_color: '#0f0f0f',
+          theme_color: '#f4fbf9',
+          background_color: '#0e1514',
           display: 'standalone',
           start_url: './',
           scope: './',
@@ -46,9 +48,12 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
+          cacheId: 'xiviot-finanzas-v1',
+          inlineWorkboxRuntime: true,
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
           globPatterns: ['**/*.{js,css,html,ico,png,jpg,svg,woff,woff2}'],
           navigateFallback: 'index.html',
+          navigateFallbackAllowlist: [/^\/finanzas(\/|$)/],
           runtimeCaching: [
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,

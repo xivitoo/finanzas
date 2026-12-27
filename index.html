@@ -59,12 +59,12 @@
     <meta name="twitter:image:alt" content="Logotipo de Finanzas by XivIoT" />
 
     <!-- PWA & Móvil -->
-    <meta name="theme-color" content="#f5f5f5" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f4fbf9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e1514" media="(prefers-color-scheme: dark)" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="Finanzas by XivIoT" />
+    <meta name="apple-mobile-web-app-title" content="Finanzas" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="./pwa-192x192.png" />
     <link rel="icon" type="image/png" sizes="512x512" href="./pwa-512x512.png" />
@@ -193,31 +193,39 @@
       }
     </script>
 
-    <!-- Tema inicial -->
+    <!-- Tema inicial sincronizado con la Suite (xiviot-theme) -->
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem('xiviot_theme');
+          var saved = localStorage.getItem('xiviot-theme');
           var prefersDark =
             window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (saved === 'dark' || (!saved && prefersDark)) {
+          var isDark = saved === 'dark' || (!saved && prefersDark);
+          if (isDark) {
             document.documentElement.classList.add('dark');
           } else {
             document.documentElement.classList.remove('dark');
+          }
+          var color = isDark ? '#0e1514' : '#f4fbf9';
+          var metas = document.querySelectorAll('meta[name="theme-color"]');
+          for (var i = 0; i < metas.length; i++) {
+            metas[i].setAttribute('content', color);
           }
         } catch (e) {}
       })();
     </script>
   </head>
-  <body class="bg-neutral-100 text-neutral-950 dark:bg-[#0f0f0f] dark:text-neutral-100 antialiased selection:bg-neutral-900 selection:text-white dark:selection:bg-white dark:selection:text-neutral-950">
+  <body class="bg-[var(--md-surface)] text-[var(--md-on-surface)] antialiased selection:bg-[var(--md-primary-container)] selection:text-[var(--md-on-primary-container)]">
     <div id="root">
-      <div class="min-h-screen bg-neutral-100 text-neutral-950 dark:bg-[#0f0f0f] dark:text-neutral-100">
+      <div class="min-h-screen bg-[var(--md-surface)] text-[var(--md-on-surface)]">
         <header class="px-4 sm:px-6 pt-5 pb-3 max-w-4xl mx-auto flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5 min-w-0">
             <img
               src="./assets/aistudio/Gemini_Generated_Image_2dzp4o2dzp4o2dzp_7aa4794d.jpg"
               alt="Finanzas by XivIoT"
-              class="h-8 w-8 rounded-lg object-cover shrink-0 bg-black"
+              width="32"
+              height="32"
+              class="h-8 w-8 rounded-xl object-cover shrink-0 bg-[var(--md-surface-container-highest)]"
             />
             <span class="text-sm font-bold tracking-tight truncate min-w-0">
               Finanzas by XivIoT
@@ -226,10 +234,12 @@
           <a
             href="https://xiviot.com/"
             aria-label="Volver a la Suite"
-            class="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-xl border border-neutral-200 bg-neutral-50 text-neutral-800 hover:bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-700 text-xs font-semibold whitespace-nowrap shrink-0"
+            class="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-full border border-[var(--md-outline-variant)]/45 bg-[var(--md-surface-container-high)] text-[var(--md-on-surface)] hover:bg-[var(--md-surface-container-highest)] text-xs font-semibold whitespace-nowrap shrink-0"
           >
             <svg
               viewBox="0 0 24 24"
+              width="14"
+              height="14"
               fill="none"
               stroke="currentColor"
               stroke-width="2"
@@ -248,15 +258,17 @@
     </div>
     <noscript>
       <main class="max-w-2xl mx-auto px-4 py-8 space-y-4">
-        <header class="flex items-center justify-between gap-2 pb-4 border-b border-neutral-200 dark:border-neutral-800">
+        <header class="flex items-center justify-between gap-2 pb-4 border-b border-[var(--md-outline-variant)]/45">
           <strong class="text-sm font-bold">Finanzas by XivIoT</strong>
           <a
             href="https://xiviot.com/"
             aria-label="Volver a la Suite"
-            class="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-xl border border-neutral-200 bg-neutral-50 text-neutral-800 hover:bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-700 text-xs font-semibold whitespace-nowrap"
+            class="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-full border border-[var(--md-outline-variant)]/45 bg-[var(--md-surface-container-high)] text-[var(--md-on-surface)] hover:bg-[var(--md-surface-container-highest)] text-xs font-semibold whitespace-nowrap"
           >
             <svg
               viewBox="0 0 24 24"
+              width="14"
+              height="14"
               fill="none"
               stroke="currentColor"
               stroke-width="2"

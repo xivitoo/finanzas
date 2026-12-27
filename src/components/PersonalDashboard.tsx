@@ -8,7 +8,7 @@ import {
   getUpcomingSubscriptions,
   type BudgetSummary,
 } from '../utils/budgetMath';
-import { IconBell, IconEdit, IconPlus, IconTrash } from './Icons';
+import { IconAlertTriangle, IconBell, IconEdit, IconPlus, IconTrash } from './Icons';
 
 export type HorizonView = 'hoy' | 'semana' | 'mes';
 
@@ -106,7 +106,6 @@ export function PersonalDashboard({
     };
   }, [horizon, summary]);
 
-  // Geometría del anillo SVG
   const ringRadius = 42;
   const ringCircumference = 2 * Math.PI * ringRadius;
   const ringOffset =
@@ -138,7 +137,7 @@ export function PersonalDashboard({
           cents: fixedAndSubsCents,
           pct: safePct(fixedAndSubsCents),
           widthPct: exactWidth(fixedAndSubsCents),
-          swatchClass: 'bg-neutral-900 dark:bg-neutral-100',
+          swatchClass: 'bg-[var(--md-secondary)]',
         },
         {
           id: 'ahorro',
@@ -146,7 +145,7 @@ export function PersonalDashboard({
           cents: savingsCents,
           pct: safePct(savingsCents),
           widthPct: exactWidth(savingsCents),
-          swatchClass: 'bg-neutral-500 dark:bg-neutral-400',
+          swatchClass: 'bg-[var(--md-tertiary)]',
         },
         {
           id: 'gastado',
@@ -155,8 +154,8 @@ export function PersonalDashboard({
           pct: safePct(spentVariablesCents),
           widthPct: exactWidth(spentVariablesCents),
           swatchClass: summary.isOverBudget
-            ? 'bg-red-600 dark:bg-red-400'
-            : 'bg-neutral-300 dark:bg-neutral-600',
+            ? 'bg-[var(--md-error)]'
+            : 'bg-[var(--md-primary)]',
         },
         {
           id: 'disponible',
@@ -165,7 +164,7 @@ export function PersonalDashboard({
           pct: safePct(freeRemainingCents),
           widthPct: exactWidth(freeRemainingCents),
           swatchClass:
-            'bg-neutral-100 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700',
+            'bg-[var(--md-surface-container-highest)] border border-[var(--md-outline-variant)]/55',
         },
       ],
     };
@@ -233,58 +232,58 @@ export function PersonalDashboard({
     <div className="space-y-5 sm:space-y-6">
       {/* Guía rápida en 3 pasos cuando todavía no hay presupuesto configurado */}
       {!hasConfiguredBudget && (
-        <section className="rounded-3xl bg-white/95 dark:bg-[#171717]/95 border border-neutral-200 dark:border-neutral-800 p-5 sm:p-6 shadow-sm space-y-5">
+        <section className="rounded-[24px] bg-[var(--md-surface-container-low)] border border-[var(--md-outline-variant)]/45 p-5 sm:p-6 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-base sm:text-lg font-semibold text-neutral-950 dark:text-white">
+              <h2 className="text-base sm:text-lg font-semibold text-[var(--md-on-surface)]">
                 Configura tu presupuesto en 3 pasos
               </h2>
-              <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
+              <p className="text-xs text-[var(--md-on-surface-variant)] mt-0.5">
                 Sabrás al instante cuánto puedes gastar hoy sin tocar tu ahorro.
               </p>
             </div>
             <button
               type="button"
               onClick={onOpenFijosTab}
-              className="min-h-[44px] px-4 rounded-xl bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 text-xs font-semibold transition active:scale-[0.98]"
+              className="min-h-[44px] px-5 rounded-full bg-[var(--md-secondary)] text-[var(--md-on-secondary)] hover:opacity-90 text-xs font-semibold md-transition active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]"
             >
               Configurar ahora
             </button>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div className="rounded-2xl bg-neutral-50 dark:bg-[#121212] border border-neutral-200/80 dark:border-neutral-800 p-4">
-              <span className="text-xs font-bold font-tabular text-neutral-400 dark:text-neutral-500">
+            <div className="rounded-2xl bg-[var(--md-surface-container)] border border-[var(--md-outline-variant)]/35 p-4">
+              <span className="text-xs font-bold font-tabular text-[var(--md-secondary)]">
                 01
               </span>
-              <p className="text-sm font-semibold text-neutral-950 dark:text-white mt-1">
+              <p className="text-sm font-semibold text-[var(--md-on-surface)] mt-1">
                 Añade ingresos
               </p>
-              <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
+              <p className="text-xs text-[var(--md-on-surface-variant)] mt-1">
                 Tu nómina o entradas mensuales habituales.
               </p>
             </div>
 
-            <div className="rounded-2xl bg-neutral-50 dark:bg-[#121212] border border-neutral-200/80 dark:border-neutral-800 p-4">
-              <span className="text-xs font-bold font-tabular text-neutral-400 dark:text-neutral-500">
+            <div className="rounded-2xl bg-[var(--md-surface-container)] border border-[var(--md-outline-variant)]/35 p-4">
+              <span className="text-xs font-bold font-tabular text-[var(--md-secondary)]">
                 02
               </span>
-              <p className="text-sm font-semibold text-neutral-950 dark:text-white mt-1">
+              <p className="text-sm font-semibold text-[var(--md-on-surface)] mt-1">
                 Fijos y ahorro
               </p>
-              <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
+              <p className="text-xs text-[var(--md-on-surface-variant)] mt-1">
                 Alquiler, recibos, suscripciones y meta de ahorro.
               </p>
             </div>
 
-            <div className="rounded-2xl bg-neutral-50 dark:bg-[#121212] border border-neutral-200/80 dark:border-neutral-800 p-4">
-              <span className="text-xs font-bold font-tabular text-neutral-400 dark:text-neutral-500">
+            <div className="rounded-2xl bg-[var(--md-surface-container)] border border-[var(--md-outline-variant)]/35 p-4">
+              <span className="text-xs font-bold font-tabular text-[var(--md-secondary)]">
                 03
               </span>
-              <p className="text-sm font-semibold text-neutral-950 dark:text-white mt-1">
+              <p className="text-sm font-semibold text-[var(--md-on-surface)] mt-1">
                 Gasta tranquilo
               </p>
-              <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
+              <p className="text-xs text-[var(--md-on-surface-variant)] mt-1">
                 Si hoy gastas menos, tu límite diario sube solo.
               </p>
             </div>
@@ -292,18 +291,18 @@ export function PersonalDashboard({
         </section>
       )}
 
-      {/* Tarjeta protagonista con anillo visual + 3 cifras clave */}
-      <section className="rounded-3xl bg-white/95 dark:bg-[#171717]/95 border border-neutral-200 dark:border-neutral-800 p-5 sm:p-7 shadow-sm">
+      {/* Tarjeta hero con anillo visual + 3 cifras clave */}
+      <section className="rounded-[28px] bg-[var(--md-surface-container-low)] border border-[var(--md-outline-variant)]/45 p-5 sm:p-7">
         <div className="flex items-start justify-between gap-4 mb-6">
           <div className="min-w-0">
-            <p className="text-xs font-medium text-neutral-500 dark:text-neutral-400 capitalize">
+            <p className="text-xs font-medium text-[var(--md-on-surface-variant)] capitalize">
               {monthLabel} · Quedan {summary.daysRemainingIncludingToday}{' '}
               {summary.daysRemainingIncludingToday === 1 ? 'día' : 'días'}
             </p>
-            <h1 className="text-lg sm:text-xl font-semibold text-neutral-950 dark:text-neutral-100 mt-0.5">
+            <h1 className="text-lg sm:text-xl font-semibold text-[var(--md-on-surface)] mt-0.5">
               Disponible para gastar
             </h1>
-            <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
+            <p className="text-xs text-[var(--md-on-surface-variant)] mt-1">
               {summary.isOverBudget
                 ? 'Has superado el límite libre del mes.'
                 : 'Se recalcula automáticamente cada vez que apuntas un gasto.'}
@@ -315,14 +314,14 @@ export function PersonalDashboard({
             className="relative w-24 h-24 sm:w-28 sm:h-28 shrink-0 flex items-center justify-center"
             aria-label={`${gaugeData.percentLeft}% ${gaugeData.label}`}
           >
-            <svg className="w-full h-full -rotate-90" viewBox="0 0 104 104">
+            <svg width="104" height="104" className="w-full h-full -rotate-90" viewBox="0 0 104 104">
               <circle
                 cx="52"
                 cy="52"
                 r={ringRadius}
                 fill="none"
                 strokeWidth="8"
-                className="stroke-neutral-200 dark:stroke-neutral-800"
+                stroke="var(--md-surface-container-highest)"
               />
               <circle
                 cx="52"
@@ -333,24 +332,21 @@ export function PersonalDashboard({
                 strokeLinecap="round"
                 strokeDasharray={ringCircumference}
                 strokeDashoffset={ringOffset}
-                className={`transition-all duration-500 ${
-                  summary.isOverBudget
-                    ? 'stroke-red-600 dark:stroke-red-400'
-                    : 'stroke-neutral-900 dark:stroke-white'
-                }`}
+                stroke={summary.isOverBudget ? 'var(--md-error)' : 'var(--md-secondary)'}
+                className="transition-all duration-500"
               />
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-2">
               <span
                 className={`text-lg sm:text-xl font-bold font-tabular leading-none ${
                   summary.isOverBudget
-                    ? 'text-red-600 dark:text-red-400'
-                    : 'text-neutral-950 dark:text-white'
+                    ? 'text-[var(--md-error)]'
+                    : 'text-[var(--md-on-surface)]'
                 }`}
               >
                 {gaugeData.percentLeft}%
               </span>
-              <span className="text-[10px] font-medium text-neutral-500 dark:text-neutral-400 mt-1 leading-none">
+              <span className="text-[10px] font-medium text-[var(--md-on-surface-variant)] mt-1 leading-none">
                 {gaugeData.label}
               </span>
             </div>
@@ -358,90 +354,91 @@ export function PersonalDashboard({
         </div>
 
         {/* 3 cifras clave en tipografía tabular */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-6 items-end">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 items-end">
           <div
-            className={`sm:col-span-1 rounded-2xl p-3.5 sm:p-0 transition-colors ${
+            className={`sm:col-span-1 rounded-2xl p-4 sm:p-0 md-transition ${
               horizon === 'hoy'
-                ? 'bg-neutral-50 dark:bg-[#121212] sm:bg-transparent sm:dark:bg-transparent'
-                : 'opacity-80'
+                ? 'bg-[var(--md-surface-container)] sm:bg-transparent'
+                : 'opacity-85'
             }`}
           >
-            <p className="text-xs font-medium text-neutral-500 dark:text-neutral-400 mb-1">
+            <p className="text-xs font-medium text-[var(--md-on-surface-variant)] mb-1">
               Hoy
             </p>
             <p
               className={`text-4xl sm:text-5xl font-bold font-tabular tracking-tight ${
                 summary.isOverBudget
-                  ? 'text-red-600 dark:text-red-400'
-                  : 'text-neutral-950 dark:text-white'
+                  ? 'text-[var(--md-error)]'
+                  : 'text-[var(--md-on-surface)]'
               }`}
             >
               {formatCents(summary.todayBudgetCents)}
             </p>
-            <p className="text-[11px] font-tabular text-neutral-500 dark:text-neutral-400 mt-1.5">
+            <p className="text-[11px] font-tabular text-[var(--md-on-surface-variant)] mt-1.5">
               Gastado hoy: {formatCents(summary.spentTodayCents)}
             </p>
           </div>
 
           <div
-            className={`rounded-2xl p-3.5 sm:p-0 sm:rounded-none sm:border-l sm:border-neutral-200 sm:dark:border-neutral-800 sm:pl-6 transition-colors ${
+            className={`rounded-2xl p-4 sm:p-0 sm:rounded-none sm:border-l sm:border-[var(--md-outline-variant)]/45 sm:pl-6 md-transition ${
               horizon === 'semana'
-                ? 'bg-neutral-50 dark:bg-[#121212] sm:bg-transparent sm:dark:bg-transparent'
-                : 'opacity-80'
+                ? 'bg-[var(--md-surface-container)] sm:bg-transparent'
+                : 'opacity-85'
             }`}
           >
-            <p className="text-xs font-medium text-neutral-500 dark:text-neutral-400 mb-1">
+            <p className="text-xs font-medium text-[var(--md-on-surface-variant)] mb-1">
               Esta semana
             </p>
             <p
               className={`text-2xl sm:text-3xl font-bold font-tabular tracking-tight ${
                 summary.isOverBudget
-                  ? 'text-red-600 dark:text-red-400'
-                  : 'text-neutral-950 dark:text-neutral-100'
+                  ? 'text-[var(--md-error)]'
+                  : 'text-[var(--md-on-surface)]'
               }`}
             >
               {formatCents(summary.weekBudgetCents)}
             </p>
-            <p className="text-[11px] font-tabular text-neutral-500 dark:text-neutral-400 mt-1.5">
+            <p className="text-[11px] font-tabular text-[var(--md-on-surface-variant)] mt-1.5">
               Gastado semana: {formatCents(summary.spentThisWeekCents)}
             </p>
           </div>
 
           <div
-            className={`rounded-2xl p-3.5 sm:p-0 sm:rounded-none sm:border-l sm:border-neutral-200 sm:dark:border-neutral-800 sm:pl-6 transition-colors ${
+            className={`rounded-2xl p-4 sm:p-0 sm:rounded-none sm:border-l sm:border-[var(--md-outline-variant)]/45 sm:pl-6 md-transition ${
               horizon === 'mes'
-                ? 'bg-neutral-50 dark:bg-[#121212] sm:bg-transparent sm:dark:bg-transparent'
-                : 'opacity-80'
+                ? 'bg-[var(--md-surface-container)] sm:bg-transparent'
+                : 'opacity-85'
             }`}
           >
-            <p className="text-xs font-medium text-neutral-500 dark:text-neutral-400 mb-1">
+            <p className="text-xs font-medium text-[var(--md-on-surface-variant)] mb-1">
               Este mes
             </p>
             <p
               className={`text-2xl sm:text-3xl font-bold font-tabular tracking-tight ${
                 summary.isOverBudget
-                  ? 'text-red-600 dark:text-red-400'
-                  : 'text-neutral-950 dark:text-neutral-100'
+                  ? 'text-[var(--md-error)]'
+                  : 'text-[var(--md-on-surface)]'
               }`}
             >
               {formatCents(summary.monthDisplayCents)}
             </p>
-            <p className="text-[11px] font-tabular text-neutral-500 dark:text-neutral-400 mt-1.5">
+            <p className="text-[11px] font-tabular text-[var(--md-on-surface-variant)] mt-1.5">
               Gastado mes: {formatCents(summary.spentThisMonthCents)}
             </p>
           </div>
         </div>
 
         {summary.isOverBudget && (
-          <div className="mt-5 pt-4 border-t border-neutral-200 dark:border-neutral-800 flex flex-wrap items-center justify-between gap-2">
-            <span className="text-xs font-semibold text-red-600 dark:text-red-400">
+          <div className="mt-5 rounded-2xl bg-[var(--md-error-container)] text-[var(--md-on-error-container)] px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-2 text-xs font-semibold">
+              <IconAlertTriangle width={16} height={16} className="w-4 h-4 shrink-0" />
               {summary.excessCents > 0
                 ? 'Presupuesto mensual superado — ahorro objetivo comprometido'
                 : 'Presupuesto disponible agotado (0,00 € restantes)'}
             </span>
             {summary.excessCents > 0 && (
-              <span className="text-sm font-bold font-tabular text-red-600 dark:text-red-400">
-                Exceso acumulado: {formatCents(summary.excessCents)}
+              <span className="text-sm font-bold font-tabular">
+                Exceso: {formatCents(summary.excessCents)}
               </span>
             )}
           </div>
@@ -452,20 +449,20 @@ export function PersonalDashboard({
       {showCharts && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
           {/* Gráfico 1: ¿A dónde va tu mes? */}
-          <section className="rounded-3xl bg-white/95 dark:bg-[#171717]/95 border border-neutral-200 dark:border-neutral-800 p-5 sm:p-6 flex flex-col justify-between gap-4">
+          <section className="rounded-[24px] bg-[var(--md-surface-container-low)] border border-[var(--md-outline-variant)]/45 p-5 sm:p-6 flex flex-col justify-between gap-4">
             <div>
               <div className="flex items-center justify-between gap-2">
-                <h2 className="text-sm font-semibold text-neutral-950 dark:text-neutral-100">
+                <h2 className="text-sm font-semibold text-[var(--md-on-surface)]">
                   ¿A dónde va tu mes?
                 </h2>
-                <span className="text-xs font-semibold font-tabular text-neutral-500 dark:text-neutral-400">
+                <span className="text-xs font-semibold font-tabular text-[var(--md-on-surface-variant)]">
                   Ingresos {formatCents(summary.totalIncomeCents)}
                 </span>
               </div>
 
               {/* Barra horizontal apilada */}
               <div
-                className="mt-4 h-4 w-full rounded-xl overflow-hidden flex bg-neutral-100 dark:bg-neutral-800 p-0.5 gap-0.5"
+                className="mt-4 h-4 w-full rounded-full overflow-hidden flex bg-[var(--md-surface-container-high)] p-0.5 gap-0.5"
                 role="img"
                 aria-label="Distribución visual del presupuesto mensual"
               >
@@ -474,7 +471,7 @@ export function PersonalDashboard({
                     <div
                       key={item.id}
                       style={{ width: `${Math.max(item.widthPct, 2)}%` }}
-                      className={`h-full rounded-md transition-all duration-300 ${item.swatchClass}`}
+                      className={`h-full rounded-full transition-all duration-300 ${item.swatchClass}`}
                       title={`${item.label}: ${formatCents(item.cents)} (${item.pct}%)`}
                     />
                   ) : null
@@ -482,7 +479,7 @@ export function PersonalDashboard({
               </div>
             </div>
 
-            <div className="divide-y divide-neutral-100 dark:divide-neutral-800">
+            <div className="divide-y divide-[var(--md-outline-variant)]/30">
               {breakdown.items.map((item) => (
                 <div
                   key={item.id}
@@ -490,18 +487,18 @@ export function PersonalDashboard({
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     <span
-                      className={`w-2.5 h-2.5 rounded-[3px] shrink-0 ${item.swatchClass}`}
+                      className={`w-2.5 h-2.5 rounded-sm shrink-0 ${item.swatchClass}`}
                       aria-hidden="true"
                     />
-                    <span className="text-neutral-700 dark:text-neutral-300 truncate">
+                    <span className="text-[var(--md-on-surface-variant)] truncate">
                       {item.label}
                     </span>
                   </div>
                   <div className="flex items-center gap-2.5 shrink-0 font-tabular">
-                    <span className="text-neutral-400 dark:text-neutral-500 w-9 text-right">
+                    <span className="text-[var(--md-outline)] w-9 text-right">
                       {item.pct}%
                     </span>
-                    <span className="font-semibold text-neutral-950 dark:text-neutral-100 min-w-[72px] text-right">
+                    <span className="font-semibold text-[var(--md-on-surface)] min-w-[72px] text-right">
                       {formatCents(item.cents)}
                     </span>
                   </div>
@@ -511,21 +508,21 @@ export function PersonalDashboard({
           </section>
 
           {/* Gráfico 2: Ritmo de los últimos 7 días */}
-          <section className="rounded-3xl bg-white/95 dark:bg-[#171717]/95 border border-neutral-200 dark:border-neutral-800 p-5 sm:p-6 flex flex-col justify-between gap-4">
+          <section className="rounded-[24px] bg-[var(--md-surface-container-low)] border border-[var(--md-outline-variant)]/45 p-5 sm:p-6 flex flex-col justify-between gap-4">
             <div className="flex items-start justify-between gap-2">
               <div>
-                <h2 className="text-sm font-semibold text-neutral-950 dark:text-neutral-100">
+                <h2 className="text-sm font-semibold text-[var(--md-on-surface)]">
                   Últimos 7 días
                 </h2>
-                <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
+                <p className="text-xs text-[var(--md-on-surface-variant)] mt-0.5">
                   Toca una barra para ver el detalle
                 </p>
               </div>
               <div className="text-right">
-                <p className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
+                <p className="text-xs font-medium text-[var(--md-on-surface-variant)]">
                   {activeDayEntry.isToday ? 'Hoy' : formatShortDateES(activeDayEntry.iso)}
                 </p>
-                <p className="text-sm font-bold font-tabular text-neutral-950 dark:text-white">
+                <p className="text-sm font-bold font-tabular text-[var(--md-on-surface)]">
                   {formatCents(activeDayEntry.cents)}
                 </p>
               </div>
@@ -535,7 +532,7 @@ export function PersonalDashboard({
               {/* Línea de referencia del límite diario */}
               {sevenDayData.dailyLimitRef > 0 && (
                 <div
-                  className="absolute inset-x-0 border-t border-dashed border-neutral-300 dark:border-neutral-700 pointer-events-none"
+                  className="absolute inset-x-0 border-t border-dashed border-[var(--md-outline)]/60 pointer-events-none"
                   style={{
                     bottom: `${
                       30 +
@@ -564,30 +561,30 @@ export function PersonalDashboard({
                       key={day.iso}
                       type="button"
                       onClick={() => setSelectedDayISO(day.iso)}
-                      className="flex flex-col items-center gap-1.5 min-h-[44px] justify-end group focus:outline-none"
+                      className="flex flex-col items-center gap-1.5 min-h-[44px] justify-end group rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]"
                       aria-label={`${formatShortDateES(day.iso)}: ${formatCents(day.cents)}`}
                     >
                       <div className="h-[96px] w-full flex items-end justify-center">
                         <div
                           style={{ height: `${heightPx}px` }}
-                          className={`w-full max-w-[26px] rounded-t-lg transition-all duration-300 ${
+                          className={`w-full max-w-[26px] rounded-t-lg md-transition ${
                             day.cents === 0
-                              ? 'bg-neutral-200 dark:bg-neutral-800'
+                              ? 'bg-[var(--md-surface-container-highest)]'
                               : exceededRef && summary.isOverBudget
-                                ? 'bg-red-600 dark:bg-red-400'
+                                ? 'bg-[var(--md-error)]'
                                 : isSelected || day.isToday
-                                  ? 'bg-neutral-900 dark:bg-white'
-                                  : 'bg-neutral-400 dark:bg-neutral-600 group-hover:bg-neutral-700 dark:group-hover:bg-neutral-300'
+                                  ? 'bg-[var(--md-secondary)]'
+                                  : 'bg-[var(--md-secondary)]/45 group-hover:bg-[var(--md-secondary)]/75'
                           }`}
                         />
                       </div>
                       <span
                         className={`text-[11px] font-tabular leading-none pb-0.5 ${
                           isSelected
-                            ? 'font-bold text-neutral-950 dark:text-white border-b-2 border-neutral-950 dark:border-white'
+                            ? 'font-bold text-[var(--md-on-surface)] border-b-2 border-[var(--md-secondary)]'
                             : day.isToday
-                              ? 'font-semibold text-neutral-700 dark:text-neutral-300'
-                              : 'text-neutral-500 dark:text-neutral-400'
+                              ? 'font-semibold text-[var(--md-on-surface)]'
+                              : 'text-[var(--md-on-surface-variant)]'
                         }`}
                       >
                         {day.letter}
@@ -598,7 +595,7 @@ export function PersonalDashboard({
               </div>
             </div>
 
-            <div className="flex items-center justify-between text-[11px] text-neutral-500 dark:text-neutral-400 font-tabular pt-1 border-t border-neutral-100 dark:border-neutral-800">
+            <div className="flex items-center justify-between text-[11px] text-[var(--md-on-surface-variant)] font-tabular pt-2 border-t border-[var(--md-outline-variant)]/30">
               <span>Total 7 días: {formatCents(sevenDayData.total7DaysCents)}</span>
               {sevenDayData.dailyLimitRef > 0 && (
                 <span>Ref. diaria: {formatCents(sevenDayData.dailyLimitRef)}</span>
@@ -608,24 +605,24 @@ export function PersonalDashboard({
         </div>
       )}
 
-      {/* Aviso discreto de suscripciones próximas */}
+      {/* Aviso de suscripciones próximas */}
       {upcomingSubs.length > 0 && (
-        <section className="rounded-2xl bg-white/95 dark:bg-[#171717]/95 border border-neutral-200 dark:border-neutral-800 px-5 py-4">
-          <div className="flex items-center gap-2 mb-2">
-            <IconBell className="w-4 h-4 text-neutral-600 dark:text-neutral-400 shrink-0" />
-            <h2 className="text-xs font-semibold text-neutral-950 dark:text-neutral-100">
+        <section className="rounded-2xl bg-[var(--md-warning-container)]/55 border border-[var(--md-outline-variant)]/40 px-5 py-4">
+          <div className="flex items-center gap-2 mb-2 text-[var(--md-on-warning-container)]">
+            <IconBell width={16} height={16} className="w-4 h-4 shrink-0" />
+            <h2 className="text-xs font-semibold">
               Cargos de suscripción próximos
             </h2>
           </div>
-          <div className="divide-y divide-neutral-100 dark:divide-neutral-800">
+          <div className="divide-y divide-[var(--md-outline-variant)]/30">
             {upcomingSubs.map(({ subscription, daysUntil }) => (
               <div
                 key={subscription.id}
                 className="py-2 flex items-center justify-between gap-3 text-xs"
               >
-                <span className="text-neutral-700 dark:text-neutral-300 truncate">
+                <span className="text-[var(--md-on-surface)] truncate">
                   {subscription.name} ·{' '}
-                  <span className="text-neutral-500 dark:text-neutral-400">
+                  <span className="text-[var(--md-on-surface-variant)]">
                     {daysUntil === 0
                       ? 'Cobro hoy'
                       : daysUntil === 1
@@ -633,7 +630,7 @@ export function PersonalDashboard({
                         : `En ${daysUntil} días`}
                   </span>
                 </span>
-                <span className="font-semibold font-tabular text-neutral-950 dark:text-neutral-100 shrink-0">
+                <span className="font-semibold font-tabular text-[var(--md-on-surface)] shrink-0">
                   {formatCents(subscription.amountCents)}
                 </span>
               </div>
@@ -643,17 +640,17 @@ export function PersonalDashboard({
       )}
 
       {/* Historial de movimientos */}
-      <section className="rounded-3xl bg-white/95 dark:bg-[#171717]/95 border border-neutral-200 dark:border-neutral-800 overflow-hidden">
-        <div className="px-5 sm:px-6 py-4 border-b border-neutral-100 dark:border-neutral-800 flex items-center justify-between gap-2">
+      <section className="rounded-[24px] bg-[var(--md-surface-container-low)] border border-[var(--md-outline-variant)]/45 overflow-hidden">
+        <div className="px-5 sm:px-6 py-4 border-b border-[var(--md-outline-variant)]/35 flex items-center justify-between gap-2">
           <div>
-            <h2 className="text-sm font-semibold text-neutral-950 dark:text-neutral-100">
+            <h2 className="text-sm font-semibold text-[var(--md-on-surface)]">
               {horizon === 'hoy'
                 ? 'Movimientos de hoy'
                 : horizon === 'semana'
                   ? 'Movimientos de la semana'
                   : 'Movimientos del mes'}
             </h2>
-            <p className="text-xs text-neutral-500 dark:text-neutral-400 font-tabular mt-0.5">
+            <p className="text-xs text-[var(--md-on-surface-variant)] font-tabular mt-0.5">
               {visibleExpenses.length}{' '}
               {visibleExpenses.length === 1 ? 'registro' : 'registros'} · Total{' '}
               {formatCents(
@@ -664,34 +661,34 @@ export function PersonalDashboard({
           <button
             type="button"
             onClick={onOpenQuickAdd}
-            className="min-h-[44px] px-4 rounded-xl bg-neutral-100 dark:bg-[#1c1c1c] hover:bg-neutral-200 dark:hover:bg-neutral-800 text-xs font-semibold text-neutral-950 dark:text-white flex items-center gap-1.5 transition active:scale-[0.98]"
+            className="min-h-[44px] px-4 rounded-full bg-[var(--md-secondary-container)] text-[var(--md-on-secondary-container)] hover:opacity-90 text-xs font-semibold flex items-center gap-1.5 md-transition active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]"
           >
-            <IconPlus className="w-4 h-4" />
+            <IconPlus width={16} height={16} className="w-4 h-4" />
             <span>Apuntar</span>
           </button>
         </div>
 
         {visibleExpenses.length === 0 ? (
           <div className="px-6 py-10 text-center space-y-2">
-            <p className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+            <p className="text-sm font-medium text-[var(--md-on-surface)]">
               No hay gastos registrados en este periodo
             </p>
-            <p className="text-xs text-neutral-500 dark:text-neutral-400">
+            <p className="text-xs text-[var(--md-on-surface-variant)]">
               Pulsa el botón + para apuntar un gasto en menos de 3 segundos.
             </p>
           </div>
         ) : (
-          <div className="divide-y divide-neutral-100 dark:divide-neutral-800">
+          <div className="divide-y divide-[var(--md-outline-variant)]/30">
             {visibleExpenses.map((expense) => (
               <div
                 key={expense.id}
-                className="min-h-[62px] px-5 sm:px-6 py-3 flex items-center justify-between gap-3 hover:bg-neutral-50 dark:hover:bg-[#1c1c1c] transition-colors"
+                className="min-h-[64px] px-5 sm:px-6 py-3 flex items-center justify-between gap-3 hover:bg-[var(--md-surface-container)] md-transition"
               >
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-medium text-neutral-950 dark:text-neutral-100 truncate">
+                  <p className="text-sm font-medium text-[var(--md-on-surface)] truncate">
                     {expense.note}
                   </p>
-                  <p className="text-xs text-neutral-500 dark:text-neutral-400 font-tabular truncate mt-0.5">
+                  <p className="text-xs text-[var(--md-on-surface-variant)] font-tabular truncate mt-0.5">
                     <span>{formatShortDateES(expense.date)}</span>
                     {expense.category && (
                       <>
@@ -709,24 +706,24 @@ export function PersonalDashboard({
                 </div>
 
                 <div className="flex items-center gap-1 shrink-0">
-                  <span className="text-sm font-bold font-tabular text-neutral-950 dark:text-white mr-1 sm:mr-2">
+                  <span className="text-sm font-bold font-tabular text-[var(--md-on-surface)] mr-1 sm:mr-2">
                     -{formatCents(expense.amountCents)}
                   </span>
                   <button
                     type="button"
                     onClick={() => onEditExpense(expense)}
-                    className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-neutral-400 hover:text-neutral-950 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition"
+                    className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)] hover:bg-[var(--md-surface-container-high)] md-transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]"
                     aria-label={`Editar ${expense.note}`}
                   >
-                    <IconEdit className="w-4 h-4" />
+                    <IconEdit width={16} height={16} className="w-4 h-4" />
                   </button>
                   <button
                     type="button"
                     onClick={() => onDeleteExpense(expense.id)}
-                    className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-neutral-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition"
+                    className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full text-[var(--md-on-surface-variant)] hover:text-[var(--md-error)] hover:bg-[var(--md-error-container)]/50 md-transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]"
                     aria-label={`Eliminar ${expense.note}`}
                   >
-                    <IconTrash className="w-4 h-4" />
+                    <IconTrash width={16} height={16} className="w-4 h-4" />
                   </button>
                 </div>
               </div>

@@ -2,6 +2,26 @@ import { useEffect, useState } from 'react';
 
 export type ThemeMode = 'light' | 'dark';
 
+const THEME_KEY = 'xiviot-theme';
+const LIGHT_META_COLOR = '#f4fbf9';
+const DARK_META_COLOR = '#0e1514';
+
+function applyThemeColorMeta(mode: ThemeMode) {
+  if (typeof document === 'undefined') return;
+  const color = mode === 'dark' ? DARK_META_COLOR : LIGHT_META_COLOR;
+  const metas = document.querySelectorAll('meta[name="theme-color"]');
+  if (metas.length === 0) {
+    const meta = document.createElement('meta');
+    meta.name = 'theme-color';
+    meta.content = color;
+    document.head.appendChild(meta);
+    return;
+  }
+  metas.forEach((meta) => {
+    meta.setAttribute('content', color);
+  });
+}
+
 export function useTheme() {
   const [theme, setTheme] = useState<ThemeMode>(() => {
     if (typeof document !== 'undefined') {
@@ -17,10 +37,11 @@ export function useTheme() {
     } else {
       root.classList.remove('dark');
     }
+    applyThemeColorMeta(theme);
     try {
-      localStorage.setItem('xiviot_theme', theme);
+      localStorage.setItem(THEME_KEY, theme);
     } catch {
-      // ignore
+      // ignore storage errors
     }
   }, [theme]);
 

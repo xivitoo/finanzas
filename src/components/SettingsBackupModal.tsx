@@ -1,8 +1,9 @@
 import { useMemo, useRef, useState } from 'react';
 import type { LocalBackupPayload } from '../types/budget';
 import {
+  IconAlertTriangle,
   IconArchive,
-  IconCheck,
+  IconCheckCircle,
   IconClose,
   IconCopy,
   IconDownload,
@@ -326,47 +327,54 @@ export function SettingsBackupModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-neutral-950/40 dark:bg-black/70 backdrop-blur-sm p-0 sm:p-4"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[var(--md-scrim)] backdrop-blur-sm p-0 sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-label="Exportar e importar copia de seguridad"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
     >
-      <div className="w-full sm:max-w-lg max-h-[90dvh] flex flex-col rounded-t-3xl sm:rounded-3xl bg-neutral-50/98 dark:bg-[#0f0f0f]/98 backdrop-blur-md border-t sm:border border-neutral-200 dark:border-neutral-800 shadow-2xl overflow-hidden">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-neutral-200 dark:border-neutral-800 shrink-0">
+      <div className="w-full sm:max-w-lg max-h-[90dvh] flex flex-col rounded-t-[28px] sm:rounded-[28px] bg-[var(--md-surface-container-low)] border-t sm:border border-[var(--md-outline-variant)]/50 shadow-xl overflow-hidden">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--md-outline-variant)]/35 shrink-0">
           <div>
-            <p className="text-[11px] font-semibold text-neutral-500 dark:text-neutral-400">
+            <p className="text-[11px] font-semibold text-[var(--md-on-surface-variant)]">
               Finanzas by XivIoT
             </p>
-            <h2 className="text-lg font-semibold text-neutral-950 dark:text-neutral-100 leading-tight">
+            <h2 className="text-lg font-semibold text-[var(--md-on-surface)] leading-tight">
               Copia de seguridad local
             </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-neutral-500 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white hover:bg-neutral-200/60 dark:hover:bg-neutral-800 transition"
+            className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)] hover:bg-[var(--md-surface-container-high)] md-transition"
             aria-label="Cerrar"
           >
-            <IconClose className="w-5 h-5" />
+            <IconClose width={20} height={20} className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="native-scroll p-6 space-y-6 pb-safe">
+        <div className="native-scroll overflow-y-auto p-6 space-y-6 pb-safe">
           {/* Sección 1: Exportar copia */}
           <section className="space-y-3.5">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h3 className="text-sm font-semibold text-neutral-950 dark:text-neutral-100">
+                <h3 className="text-sm font-semibold text-[var(--md-on-surface)]">
                   Exportar copia de seguridad
                 </h3>
-                <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1 leading-relaxed">
-                  Descarga tu copia en un archivo <span className="font-mono">.json</span> para guardarla donde quieras, enviártela por WhatsApp o subirla a tu Google Drive.
+                <p className="text-xs text-[var(--md-on-surface-variant)] mt-1 leading-relaxed">
+                  Descarga tu copia en un archivo <span className="font-code">.json</span> para guardarla donde quieras, enviártela por WhatsApp o subirla a tu Google Drive.
                 </p>
               </div>
-              <IconArchive className="w-5 h-5 text-neutral-500 shrink-0 mt-0.5" />
+              <IconArchive
+                width={20}
+                height={20}
+                className="w-5 h-5 text-[var(--md-secondary)] shrink-0 mt-0.5"
+              />
             </div>
 
-            <p className="text-xs text-neutral-500 dark:text-neutral-400 font-tabular">
+            <p className="text-xs text-[var(--md-on-surface-variant)] font-tabular">
               Última exportación: {formattedLastBackup}
             </p>
 
@@ -375,9 +383,9 @@ export function SettingsBackupModal({
                 type="button"
                 onClick={handleDownloadJson}
                 disabled={busy !== null}
-                className="w-full min-h-[48px] px-4 rounded-xl bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 text-sm font-semibold flex items-center justify-center gap-2 transition active:scale-[0.98] disabled:opacity-50"
+                className="w-full min-h-[48px] px-4 rounded-full bg-[var(--md-secondary)] text-[var(--md-on-secondary)] hover:opacity-90 text-sm font-semibold flex items-center justify-center gap-2 md-transition active:scale-[0.98] disabled:opacity-50"
               >
-                <IconDownload className="w-4 h-4 shrink-0" />
+                <IconDownload width={16} height={16} className="w-4 h-4 shrink-0" />
                 <span>{busy === 'download' ? 'Generando archivo...' : 'Descargar copia (.json)'}</span>
               </button>
 
@@ -386,9 +394,9 @@ export function SettingsBackupModal({
                   type="button"
                   onClick={handleShareFile}
                   disabled={busy !== null}
-                  className="w-full min-h-[44px] px-4 rounded-xl bg-white dark:bg-[#171717] border border-neutral-200 dark:border-neutral-800 text-neutral-950 dark:text-white hover:bg-neutral-100 dark:hover:bg-[#1c1c1c] text-xs font-semibold flex items-center justify-center gap-2 transition active:scale-[0.98] disabled:opacity-50"
+                  className="w-full min-h-[44px] px-4 rounded-full bg-[var(--md-surface)] border border-[var(--md-outline-variant)]/45 text-[var(--md-on-surface)] hover:bg-[var(--md-surface-container-high)] text-xs font-semibold flex items-center justify-center gap-2 md-transition active:scale-[0.98] disabled:opacity-50"
                 >
-                  <IconShare className="w-4 h-4 shrink-0" />
+                  <IconShare width={16} height={16} className="w-4 h-4 shrink-0" />
                   <span>Compartir archivo (WhatsApp, Drive...)</span>
                 </button>
               )}
@@ -399,10 +407,10 @@ export function SettingsBackupModal({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={handleWhatsAppTextClick}
-                  className="min-h-[44px] px-3 rounded-xl bg-white dark:bg-[#171717] border border-neutral-200 dark:border-neutral-800 text-neutral-900 dark:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-[#1c1c1c] text-xs font-semibold flex items-center justify-center gap-1.5 transition active:scale-[0.98]"
+                  className="min-h-[44px] px-3 rounded-full bg-[var(--md-surface)] border border-[var(--md-outline-variant)]/45 text-[var(--md-on-surface)] hover:bg-[var(--md-surface-container-high)] text-xs font-semibold flex items-center justify-center gap-1.5 md-transition active:scale-[0.98]"
                 >
-                  <IconShare className="w-3.5 h-3.5 shrink-0" />
-                  <span>Enviar por WhatsApp</span>
+                  <IconShare width={14} height={14} className="w-3.5 h-3.5 shrink-0" />
+                  <span>WhatsApp</span>
                 </a>
 
                 <a
@@ -410,9 +418,9 @@ export function SettingsBackupModal({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={handleDriveUploadLinkClick}
-                  className="min-h-[44px] px-3 rounded-xl bg-white dark:bg-[#171717] border border-neutral-200 dark:border-neutral-800 text-neutral-900 dark:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-[#1c1c1c] text-xs font-semibold flex items-center justify-center gap-1.5 transition active:scale-[0.98]"
+                  className="min-h-[44px] px-3 rounded-full bg-[var(--md-surface)] border border-[var(--md-outline-variant)]/45 text-[var(--md-on-surface)] hover:bg-[var(--md-surface-container-high)] text-xs font-semibold flex items-center justify-center gap-1.5 md-transition active:scale-[0.98]"
                 >
-                  <IconUpload className="w-3.5 h-3.5 shrink-0" />
+                  <IconUpload width={14} height={14} className="w-3.5 h-3.5 shrink-0" />
                   <span>Subir a Drive</span>
                 </a>
 
@@ -420,9 +428,9 @@ export function SettingsBackupModal({
                   type="button"
                   onClick={handleCopyJson}
                   disabled={busy !== null}
-                  className="min-h-[44px] px-3 rounded-xl bg-white dark:bg-[#171717] border border-neutral-200 dark:border-neutral-800 text-neutral-900 dark:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-[#1c1c1c] text-xs font-semibold flex items-center justify-center gap-1.5 transition active:scale-[0.98] disabled:opacity-50"
+                  className="min-h-[44px] px-3 rounded-full bg-[var(--md-surface)] border border-[var(--md-outline-variant)]/45 text-[var(--md-on-surface)] hover:bg-[var(--md-surface-container-high)] text-xs font-semibold flex items-center justify-center gap-1.5 md-transition active:scale-[0.98] disabled:opacity-50"
                 >
-                  <IconCopy className="w-3.5 h-3.5 shrink-0" />
+                  <IconCopy width={14} height={14} className="w-3.5 h-3.5 shrink-0" />
                   <span>Copiar JSON</span>
                 </button>
               </div>
@@ -430,19 +438,19 @@ export function SettingsBackupModal({
           </section>
 
           {/* Sección 2: Importar copia */}
-          <section className="border-t border-neutral-200 dark:border-neutral-800 pt-5 space-y-3.5">
+          <section className="border-t border-[var(--md-outline-variant)]/35 pt-5 space-y-3.5">
             <div>
-              <h3 className="text-sm font-semibold text-neutral-950 dark:text-neutral-100">
+              <h3 className="text-sm font-semibold text-[var(--md-on-surface)]">
                 Importar copia de seguridad
               </h3>
-              <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1 leading-relaxed">
-                Restaura tus ingresos, gastos fijos, suscripciones, movimientos y enlaces de grupo desde un archivo <span className="font-mono">.json</span> o pegando el texto copiado.
+              <p className="text-xs text-[var(--md-on-surface-variant)] mt-1 leading-relaxed">
+                Restaura tus ingresos, gastos fijos, suscripciones, movimientos y enlaces de grupo desde un archivo <span className="font-code">.json</span> o pegando el texto copiado.
               </p>
             </div>
 
             <div className="space-y-2.5">
-              <label className="w-full min-h-[48px] px-4 rounded-xl bg-white dark:bg-[#171717] border border-neutral-300 dark:border-neutral-700 text-neutral-950 dark:text-white hover:bg-neutral-100 dark:hover:bg-[#1c1c1c] text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition active:scale-[0.98]">
-                <IconUpload className="w-4 h-4 shrink-0" />
+              <label className="w-full min-h-[48px] px-4 rounded-full bg-[var(--md-secondary-container)] text-[var(--md-on-secondary-container)] hover:opacity-90 text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer md-transition active:scale-[0.98]">
+                <IconUpload width={16} height={16} className="w-4 h-4 shrink-0" />
                 <span>Seleccionar archivo (.json)</span>
                 <input
                   ref={fileInputRef}
@@ -456,7 +464,7 @@ export function SettingsBackupModal({
               <button
                 type="button"
                 onClick={() => setShowPasteBox((prev) => !prev)}
-                className="w-full min-h-[44px] px-3 rounded-xl text-xs font-medium text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white hover:bg-neutral-200/60 dark:hover:bg-neutral-800/70 transition"
+                className="w-full min-h-[44px] px-3 rounded-full text-xs font-medium text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)] hover:bg-[var(--md-surface-container-high)] md-transition"
               >
                 {showPasteBox
                   ? 'Ocultar cuadro de texto JSON'
@@ -470,12 +478,12 @@ export function SettingsBackupModal({
                     placeholder='Pega aquí el contenido JSON que empieza por {"version":1,...}'
                     value={pastedJson}
                     onChange={(e) => setPastedJson(e.target.value)}
-                    className="w-full rounded-xl bg-white dark:bg-[#171717] border border-neutral-200 dark:border-neutral-800 p-3 text-xs font-mono text-neutral-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-neutral-900 dark:focus:ring-white"
+                    className="w-full rounded-2xl bg-[var(--md-surface)] border border-[var(--md-outline-variant)]/60 p-3 text-xs font-code text-[var(--md-on-surface)] focus:outline-none focus:ring-2 focus:ring-[var(--md-primary)]"
                   />
                   <button
                     type="button"
                     onClick={handleParsePastedJson}
-                    className="w-full min-h-[44px] px-4 rounded-xl bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 text-xs font-semibold transition active:scale-[0.98]"
+                    className="w-full min-h-[44px] px-4 rounded-full bg-[var(--md-secondary)] text-[var(--md-on-secondary)] text-xs font-semibold md-transition active:scale-[0.98]"
                   >
                     Comprobar texto JSON
                   </button>
@@ -483,12 +491,12 @@ export function SettingsBackupModal({
               )}
 
               {pendingImport && (
-                <div className="rounded-2xl bg-neutral-100 dark:bg-[#1c1c1c] border border-neutral-300 dark:border-neutral-700 p-4 space-y-3">
+                <div className="rounded-2xl bg-[var(--md-surface-container)] border border-[var(--md-outline-variant)]/55 p-4 space-y-3">
                   <div className="space-y-1">
-                    <p className="text-xs font-semibold text-neutral-950 dark:text-white">
+                    <p className="text-xs font-semibold text-[var(--md-on-surface)]">
                       ¿Reemplazar los datos actuales con esta copia?
                     </p>
-                    <p className="text-xs text-neutral-600 dark:text-neutral-400 font-tabular">
+                    <p className="text-xs text-[var(--md-on-surface-variant)] font-tabular">
                       Exportada el{' '}
                       {new Date(pendingImport.exportedAt).toLocaleString('es-ES', {
                         day: '2-digit',
@@ -498,7 +506,7 @@ export function SettingsBackupModal({
                         minute: '2-digit',
                       })}
                     </p>
-                    <p className="text-xs text-neutral-700 dark:text-neutral-300 font-tabular pt-1">
+                    <p className="text-xs text-[var(--md-on-surface-variant)] font-tabular pt-1">
                       {pendingImport.incomes.length} ingresos · {pendingImport.fixedExpenses.length}{' '}
                       fijos · {pendingImport.subscriptions.length} suscripciones ·{' '}
                       {pendingImport.variableExpenses.length} gastos ·{' '}
@@ -512,14 +520,14 @@ export function SettingsBackupModal({
                       type="button"
                       onClick={handleConfirmImport}
                       disabled={busy === 'import'}
-                      className="min-h-[44px] px-4 rounded-xl bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 text-xs font-semibold transition active:scale-[0.98] disabled:opacity-50"
+                      className="min-h-[44px] px-5 rounded-full bg-[var(--md-secondary)] text-[var(--md-on-secondary)] text-xs font-semibold md-transition active:scale-[0.98] disabled:opacity-50"
                     >
                       {busy === 'import' ? 'Importando...' : 'Confirmar importación'}
                     </button>
                     <button
                       type="button"
                       onClick={() => setPendingImport(null)}
-                      className="min-h-[44px] px-4 rounded-xl text-xs font-medium text-neutral-600 dark:text-neutral-400 hover:bg-neutral-200/70 dark:hover:bg-neutral-800 transition"
+                      className="min-h-[44px] px-4 rounded-full text-xs font-medium text-[var(--md-on-surface-variant)] hover:bg-[var(--md-surface-container-high)] md-transition"
                     >
                       Cancelar
                     </button>
@@ -529,20 +537,25 @@ export function SettingsBackupModal({
             </div>
 
             {feedback && (
-              <p className="text-xs font-medium text-neutral-800 dark:text-neutral-200 flex items-start gap-1.5">
-                <IconCheck className="w-4 h-4 shrink-0 mt-0.5" />
+              <p className="text-xs font-medium text-[var(--md-success)] flex items-start gap-1.5">
+                <IconCheckCircle width={16} height={16} className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>{feedback}</span>
               </p>
             )}
-            {error && <p className="text-xs font-medium text-red-600 dark:text-red-400">{error}</p>}
+            {error && (
+              <p className="text-xs font-medium text-[var(--md-error)] flex items-start gap-1.5">
+                <IconAlertTriangle width={16} height={16} className="w-4 h-4 shrink-0 mt-0.5" />
+                <span>{error}</span>
+              </p>
+            )}
           </section>
 
           {/* Sección 3: Almacenamiento local e instalación */}
-          <div className="border-t border-neutral-200 dark:border-neutral-800 pt-5 space-y-3">
-            <h3 className="text-sm font-semibold text-neutral-950 dark:text-neutral-100">
+          <div className="border-t border-[var(--md-outline-variant)]/35 pt-5 space-y-3">
+            <h3 className="text-sm font-semibold text-[var(--md-on-surface)]">
               Finanzas by XivIoT · 100% en tu dispositivo
             </h3>
-            <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
+            <p className="text-xs text-[var(--md-on-surface-variant)] leading-relaxed">
               Tus datos personales se almacenan únicamente en este dispositivo mediante IndexedDB, sin cuentas ni sincronización automática en la nube. Haz una exportación periódica para conservar tu historial.
             </p>
 
@@ -550,19 +563,19 @@ export function SettingsBackupModal({
               <button
                 type="button"
                 onClick={onInstallPWA}
-                className="w-full min-h-[44px] flex items-center justify-center gap-2 rounded-xl bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 text-sm font-medium transition active:scale-[0.98]"
+                className="w-full min-h-[44px] flex items-center justify-center gap-2 rounded-full bg-[var(--md-secondary)] text-[var(--md-on-secondary)] text-sm font-semibold md-transition active:scale-[0.98]"
               >
-                <IconDownload className="w-4 h-4" />
+                <IconDownload width={16} height={16} className="w-4 h-4" />
                 Instalar aplicación
               </button>
             )}
 
             {!isStandalone && isIOS && (
-              <div className="rounded-2xl bg-white dark:bg-[#171717] border border-neutral-200 dark:border-neutral-800 p-4 space-y-1.5">
-                <p className="text-xs font-semibold text-neutral-950 dark:text-neutral-100">
+              <div className="rounded-2xl bg-[var(--md-surface-container)] border border-[var(--md-outline-variant)]/40 p-4 space-y-1.5">
+                <p className="text-xs font-semibold text-[var(--md-on-surface)]">
                   Recomendado en iPhone y iPad (Safari)
                 </p>
-                <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
+                <p className="text-xs text-[var(--md-on-surface-variant)] leading-relaxed">
                   Pulsa el botón <strong>Compartir</strong> en Safari y selecciona <strong>Añadir a la pantalla de inicio</strong>. Así evitarás que Safari limpie tus datos locales tras 7 días sin uso.
                 </p>
               </div>

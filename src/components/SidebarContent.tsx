@@ -13,7 +13,14 @@ import {
   parseAmountToCents,
   type BudgetSummary,
 } from '../utils/budgetMath';
-import { IconBell, IconChevronRight, IconEdit, IconPlus, IconTrash } from './Icons';
+import {
+  IconAlertTriangle,
+  IconBell,
+  IconChevronRight,
+  IconEdit,
+  IconPlus,
+  IconTrash,
+} from './Icons';
 
 export type SidebarTab = 'resumen' | 'fijos' | 'grupos';
 
@@ -40,6 +47,9 @@ interface SidebarContentProps {
   onRemoveSavedGroup: (uuid: string) => Promise<void>;
   onOpenIOSGuide: () => void;
 }
+
+const inputCls =
+  'min-h-[44px] rounded-2xl bg-[var(--md-surface)] border border-[var(--md-outline-variant)]/60 px-3.5 text-sm text-[var(--md-on-surface)] placeholder:text-[var(--md-outline)] focus:outline-none focus:ring-2 focus:ring-[var(--md-primary)] focus:border-transparent';
 
 export function SidebarContent({
   activeTab,
@@ -167,71 +177,74 @@ export function SidebarContent({
     return (
       <div className="p-5 space-y-6">
         <div>
-          <h2 className="text-sm font-semibold text-neutral-950 dark:text-neutral-100 mb-3">
+          <h2 className="text-sm font-semibold text-[var(--md-on-surface)] mb-3">
             Desglose del mes
           </h2>
-          <div className="divide-y divide-neutral-100 dark:divide-neutral-800">
+          <div className="divide-y divide-[var(--md-outline-variant)]/30">
             <div className="py-3 flex items-center justify-between gap-2">
-              <span className="text-sm text-neutral-600 dark:text-neutral-400">Ingresos base</span>
-              <span className="text-sm font-semibold font-tabular text-neutral-950 dark:text-neutral-100">
+              <span className="text-sm text-[var(--md-on-surface-variant)]">Ingresos base</span>
+              <span className="text-sm font-semibold font-tabular text-[var(--md-on-surface)]">
                 {formatCents(summary.totalIncomeCents)}
               </span>
             </div>
             <div className="py-3 flex items-center justify-between gap-2">
-              <span className="text-sm text-neutral-600 dark:text-neutral-400">Gastos fijos</span>
-              <span className="text-sm font-medium font-tabular text-neutral-700 dark:text-neutral-300">
+              <span className="text-sm text-[var(--md-on-surface-variant)]">Gastos fijos</span>
+              <span className="text-sm font-medium font-tabular text-[var(--md-on-surface)]">
                 -{formatCents(summary.totalFixedCents)}
               </span>
             </div>
             <div className="py-3 flex items-center justify-between gap-2">
-              <span className="text-sm text-neutral-600 dark:text-neutral-400">Suscripciones</span>
-              <span className="text-sm font-medium font-tabular text-neutral-700 dark:text-neutral-300">
+              <span className="text-sm text-[var(--md-on-surface-variant)]">Suscripciones</span>
+              <span className="text-sm font-medium font-tabular text-[var(--md-on-surface)]">
                 -{formatCents(summary.totalSubscriptionsCents)}
               </span>
             </div>
             <div className="py-3 flex items-center justify-between gap-2">
-              <span className="text-sm text-neutral-600 dark:text-neutral-400">Ahorro objetivo</span>
-              <span className="text-sm font-medium font-tabular text-neutral-700 dark:text-neutral-300">
+              <span className="text-sm text-[var(--md-on-surface-variant)]">Ahorro objetivo</span>
+              <span className="text-sm font-medium font-tabular text-[var(--md-on-surface)]">
                 -{formatCents(summary.savingsGoalCents)}
               </span>
             </div>
             <div className="py-3 flex items-center justify-between gap-2">
-              <span className="text-sm font-medium text-neutral-950 dark:text-neutral-100">
+              <span className="text-sm font-medium text-[var(--md-on-surface)]">
                 Disponible inicial
               </span>
-              <span className="text-sm font-semibold font-tabular text-neutral-950 dark:text-neutral-100">
+              <span className="text-sm font-semibold font-tabular text-[var(--md-on-surface)]">
                 {formatCents(summary.initialMonthlyAvailableCents)}
               </span>
             </div>
             <div className="py-3 flex items-center justify-between gap-2">
-              <span className="text-sm text-neutral-600 dark:text-neutral-400">
+              <span className="text-sm text-[var(--md-on-surface-variant)]">
                 Gastado en variables
               </span>
-              <span className="text-sm font-medium font-tabular text-neutral-700 dark:text-neutral-300">
+              <span className="text-sm font-medium font-tabular text-[var(--md-on-surface)]">
                 -{formatCents(summary.spentThisMonthCents)}
               </span>
             </div>
             <div className="py-3 flex items-center justify-between gap-2">
-              <span className="text-sm font-medium text-neutral-950 dark:text-neutral-100">
+              <span className="text-sm font-medium text-[var(--md-on-surface)]">
                 Restante del mes
               </span>
               <span
-                className={`text-sm font-bold font-tabular ${
+                className={`text-sm font-bold font-tabular text-right ${
                   summary.isOverBudget
-                    ? 'text-red-600 dark:text-red-400'
-                    : 'text-neutral-950 dark:text-white'
+                    ? 'text-[var(--md-error)] inline-flex items-center gap-1'
+                    : 'text-[var(--md-secondary)]'
                 }`}
               >
+                {summary.isOverBudget && (
+                  <IconAlertTriangle width={14} height={14} className="w-3.5 h-3.5 shrink-0" />
+                )}
                 {summary.isOverBudget
                   ? `0,00 € (exceso ${formatCents(summary.excessCents)})`
                   : formatCents(summary.remainingMonthCents)}
               </span>
             </div>
             <div className="py-3 flex items-center justify-between gap-2">
-              <span className="text-sm text-neutral-600 dark:text-neutral-400">
+              <span className="text-sm text-[var(--md-on-surface-variant)]">
                 Días restantes (con hoy)
               </span>
-              <span className="text-sm font-semibold font-tabular text-neutral-950 dark:text-neutral-100">
+              <span className="text-sm font-semibold font-tabular text-[var(--md-on-surface)]">
                 {summary.daysRemainingIncludingToday} días
               </span>
             </div>
@@ -239,24 +252,24 @@ export function SidebarContent({
         </div>
 
         {upcomingSubs.length > 0 && (
-          <div className="pt-2 border-t border-neutral-200 dark:border-neutral-800 space-y-2.5">
-            <div className="flex items-center gap-2">
-              <IconBell className="w-4 h-4 text-neutral-600 dark:text-neutral-400 shrink-0" />
-              <h3 className="text-sm font-semibold text-neutral-950 dark:text-neutral-100">
+          <div className="pt-3 border-t border-[var(--md-outline-variant)]/35 space-y-2.5">
+            <div className="flex items-center gap-2 text-[var(--md-warning)]">
+              <IconBell width={16} height={16} className="w-4 h-4 shrink-0" />
+              <h3 className="text-sm font-semibold text-[var(--md-on-surface)]">
                 Próximos cargos de suscripciones
               </h3>
             </div>
-            <div className="divide-y divide-neutral-100 dark:divide-neutral-800">
+            <div className="divide-y divide-[var(--md-outline-variant)]/30">
               {upcomingSubs.map(({ subscription, daysUntil }) => (
                 <div
                   key={subscription.id}
                   className="py-2.5 flex items-center justify-between gap-2"
                 >
                   <div className="min-w-0">
-                    <p className="text-sm font-medium text-neutral-950 dark:text-neutral-100 truncate">
+                    <p className="text-sm font-medium text-[var(--md-on-surface)] truncate">
                       {subscription.name}
                     </p>
-                    <p className="text-xs text-neutral-500 dark:text-neutral-400 font-tabular">
+                    <p className="text-xs text-[var(--md-on-surface-variant)] font-tabular">
                       {daysUntil === 0
                         ? 'Se cobra hoy'
                         : daysUntil === 1
@@ -265,7 +278,7 @@ export function SidebarContent({
                       · Día {subscription.billingDay}
                     </p>
                   </div>
-                  <span className="text-sm font-semibold font-tabular text-neutral-950 dark:text-neutral-100 shrink-0">
+                  <span className="text-sm font-semibold font-tabular text-[var(--md-on-surface)] shrink-0">
                     {formatCents(subscription.amountCents)}
                   </span>
                 </div>
@@ -275,17 +288,17 @@ export function SidebarContent({
         )}
 
         {isIOS && !isStandalone && (
-          <div className="rounded-2xl bg-neutral-50 dark:bg-[#1c1c1c] border border-neutral-200 dark:border-neutral-800 p-4 space-y-2">
-            <p className="text-xs font-semibold text-neutral-950 dark:text-neutral-100">
+          <div className="rounded-2xl bg-[var(--md-surface-container)] border border-[var(--md-outline-variant)]/45 p-4 space-y-2.5">
+            <p className="text-xs font-semibold text-[var(--md-on-surface)]">
               Protege tus datos en iOS Safari
             </p>
-            <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
+            <p className="text-xs text-[var(--md-on-surface-variant)] leading-relaxed">
               Añade la app a la pantalla de inicio para evitar que Safari borre los datos locales tras 7 días sin actividad.
             </p>
             <button
               type="button"
               onClick={onOpenIOSGuide}
-              className="min-h-[44px] w-full rounded-xl bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 text-xs font-semibold transition active:scale-[0.98]"
+              className="min-h-[44px] w-full rounded-full bg-[var(--md-secondary)] text-[var(--md-on-secondary)] hover:opacity-90 text-xs font-semibold md-transition active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]"
             >
               Ver cómo añadir a pantalla de inicio
             </button>
@@ -301,7 +314,7 @@ export function SidebarContent({
         {/* Ahorro objetivo */}
         <section className="space-y-3">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold text-neutral-950 dark:text-neutral-100">
+            <h2 className="text-sm font-semibold text-[var(--md-on-surface)]">
               Ahorro objetivo mensual
             </h2>
             {!editingGoal && (
@@ -315,7 +328,7 @@ export function SidebarContent({
                   );
                   setEditingGoal(true);
                 }}
-                className="min-h-[44px] px-3 rounded-xl text-xs font-medium text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition"
+                className="min-h-[44px] px-3.5 rounded-full text-xs font-semibold text-[var(--md-secondary)] hover:bg-[var(--md-surface-container-high)] md-transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]"
               >
                 Editar
               </button>
@@ -323,11 +336,11 @@ export function SidebarContent({
           </div>
 
           {!editingGoal ? (
-            <div className="rounded-2xl bg-neutral-50 dark:bg-[#0f0f0f] border border-neutral-200 dark:border-neutral-800 px-4 py-3.5 flex items-center justify-between">
-              <span className="text-xs text-neutral-500 dark:text-neutral-400">
+            <div className="rounded-2xl bg-[var(--md-surface-container)] border border-[var(--md-outline-variant)]/40 px-4 py-3.5 flex items-center justify-between">
+              <span className="text-xs text-[var(--md-on-surface-variant)]">
                 Apartado al mes
               </span>
-              <span className="text-lg font-bold font-tabular text-neutral-950 dark:text-white">
+              <span className="text-lg font-bold font-tabular text-[var(--md-on-surface)]">
                 {formatCents(config.monthlySavingsGoalCents)}
               </span>
             </div>
@@ -340,18 +353,18 @@ export function SidebarContent({
                 value={goalRaw}
                 onChange={(e) => setGoalRaw(e.target.value)}
                 autoFocus
-                className="flex-1 min-h-[44px] rounded-xl bg-neutral-50 dark:bg-[#0f0f0f] border border-neutral-300 dark:border-neutral-700 px-3 text-sm font-tabular text-neutral-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-neutral-900 dark:focus:ring-white"
+                className={`flex-1 font-tabular ${inputCls}`}
               />
               <button
                 type="submit"
-                className="min-h-[44px] px-4 rounded-xl bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 text-xs font-semibold transition active:scale-[0.98]"
+                className="min-h-[44px] px-4 rounded-full bg-[var(--md-secondary)] text-[var(--md-on-secondary)] text-xs font-semibold md-transition active:scale-[0.98]"
               >
                 Guardar
               </button>
               <button
                 type="button"
                 onClick={() => setEditingGoal(false)}
-                className="min-h-[44px] px-3 rounded-xl text-xs font-medium text-neutral-500 hover:bg-neutral-100 dark:hover:bg-neutral-800"
+                className="min-h-[44px] px-3 rounded-full text-xs font-medium text-[var(--md-on-surface-variant)] hover:bg-[var(--md-surface-container-high)]"
               >
                 Cancelar
               </button>
@@ -362,7 +375,7 @@ export function SidebarContent({
         {/* Ingresos */}
         <section className="space-y-2.5">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold text-neutral-950 dark:text-neutral-100">
+            <h2 className="text-sm font-semibold text-[var(--md-on-surface)]">
               Ingresos mensuales
             </h2>
             <button
@@ -373,9 +386,9 @@ export function SidebarContent({
                 setIncomeAmountRaw('');
                 setShowIncomeForm((v) => !v);
               }}
-              className="min-h-[44px] px-3 rounded-xl flex items-center gap-1.5 text-xs font-medium text-neutral-950 dark:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition"
+              className="min-h-[44px] px-3.5 rounded-full flex items-center gap-1.5 text-xs font-semibold text-[var(--md-secondary)] hover:bg-[var(--md-surface-container-high)] md-transition"
             >
-              <IconPlus className="w-4 h-4" />
+              <IconPlus width={16} height={16} className="w-4 h-4" />
               Añadir
             </button>
           </div>
@@ -383,7 +396,7 @@ export function SidebarContent({
           {showIncomeForm && (
             <form
               onSubmit={handleIncomeSubmit}
-              className="rounded-2xl bg-neutral-50 dark:bg-[#0f0f0f] border border-neutral-200 dark:border-neutral-800 p-3.5 space-y-2.5"
+              className="rounded-2xl bg-[var(--md-surface-container)] border border-[var(--md-outline-variant)]/40 p-3.5 space-y-2.5"
             >
               <input
                 type="text"
@@ -391,7 +404,7 @@ export function SidebarContent({
                 value={incomeName}
                 onChange={(e) => setIncomeName(e.target.value)}
                 maxLength={60}
-                className="w-full min-h-[44px] rounded-xl bg-white dark:bg-[#171717] border border-neutral-200 dark:border-neutral-800 px-3 text-sm text-neutral-950 dark:text-white"
+                className={`w-full ${inputCls}`}
               />
               <div className="flex gap-2">
                 <input
@@ -400,11 +413,11 @@ export function SidebarContent({
                   placeholder="Importe (€)"
                   value={incomeAmountRaw}
                   onChange={(e) => setIncomeAmountRaw(e.target.value)}
-                  className="flex-1 min-h-[44px] rounded-xl bg-white dark:bg-[#171717] border border-neutral-200 dark:border-neutral-800 px-3 text-sm font-tabular text-neutral-950 dark:text-white"
+                  className={`flex-1 font-tabular ${inputCls}`}
                 />
                 <button
                   type="submit"
-                  className="min-h-[44px] px-4 rounded-xl bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 text-xs font-semibold"
+                  className="min-h-[44px] px-4 rounded-full bg-[var(--md-secondary)] text-[var(--md-on-secondary)] text-xs font-semibold"
                 >
                   Guardar
                 </button>
@@ -413,21 +426,21 @@ export function SidebarContent({
           )}
 
           {incomes.length === 0 ? (
-            <p className="text-xs text-neutral-500 dark:text-neutral-400 py-2">
+            <p className="text-xs text-[var(--md-on-surface-variant)] py-2">
               Añade tus ingresos base para calcular tu presupuesto diario.
             </p>
           ) : (
-            <div className="divide-y divide-neutral-100 dark:divide-neutral-800">
+            <div className="divide-y divide-[var(--md-outline-variant)]/30">
               {incomes.map((item) => (
                 <div
                   key={item.id}
                   className="min-h-[54px] py-2 flex items-center justify-between gap-2"
                 >
                   <div className="min-w-0">
-                    <p className="text-sm font-medium text-neutral-950 dark:text-neutral-100 truncate">
+                    <p className="text-sm font-medium text-[var(--md-on-surface)] truncate">
                       {item.name}
                     </p>
-                    <p className="text-xs font-tabular text-neutral-500 dark:text-neutral-400">
+                    <p className="text-xs font-tabular text-[var(--md-on-surface-variant)]">
                       {formatCents(item.amountCents)}
                     </p>
                   </div>
@@ -440,18 +453,18 @@ export function SidebarContent({
                         setIncomeAmountRaw((item.amountCents / 100).toFixed(2).replace('.', ','));
                         setShowIncomeForm(true);
                       }}
-                      className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-neutral-500 hover:text-neutral-950 dark:hover:text-white"
+                      className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)] hover:bg-[var(--md-surface-container-high)]"
                       aria-label={`Editar ${item.name}`}
                     >
-                      <IconEdit className="w-4 h-4" />
+                      <IconEdit width={16} height={16} className="w-4 h-4" />
                     </button>
                     <button
                       type="button"
                       onClick={() => onDeleteIncome(item.id)}
-                      className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-neutral-500 hover:text-red-600 dark:hover:text-red-400"
+                      className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full text-[var(--md-on-surface-variant)] hover:text-[var(--md-error)] hover:bg-[var(--md-error-container)]/50"
                       aria-label={`Eliminar ${item.name}`}
                     >
-                      <IconTrash className="w-4 h-4" />
+                      <IconTrash width={16} height={16} className="w-4 h-4" />
                     </button>
                   </div>
                 </div>
@@ -463,7 +476,7 @@ export function SidebarContent({
         {/* Gastos fijos */}
         <section className="space-y-2.5">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold text-neutral-950 dark:text-neutral-100">
+            <h2 className="text-sm font-semibold text-[var(--md-on-surface)]">
               Gastos fijos
             </h2>
             <button
@@ -474,9 +487,9 @@ export function SidebarContent({
                 setFixedAmountRaw('');
                 setShowFixedForm((v) => !v);
               }}
-              className="min-h-[44px] px-3 rounded-xl flex items-center gap-1.5 text-xs font-medium text-neutral-950 dark:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition"
+              className="min-h-[44px] px-3.5 rounded-full flex items-center gap-1.5 text-xs font-semibold text-[var(--md-secondary)] hover:bg-[var(--md-surface-container-high)] md-transition"
             >
-              <IconPlus className="w-4 h-4" />
+              <IconPlus width={16} height={16} className="w-4 h-4" />
               Añadir
             </button>
           </div>
@@ -484,7 +497,7 @@ export function SidebarContent({
           {showFixedForm && (
             <form
               onSubmit={handleFixedSubmit}
-              className="rounded-2xl bg-neutral-50 dark:bg-[#0f0f0f] border border-neutral-200 dark:border-neutral-800 p-3.5 space-y-2.5"
+              className="rounded-2xl bg-[var(--md-surface-container)] border border-[var(--md-outline-variant)]/40 p-3.5 space-y-2.5"
             >
               <input
                 type="text"
@@ -492,7 +505,7 @@ export function SidebarContent({
                 value={fixedName}
                 onChange={(e) => setFixedName(e.target.value)}
                 maxLength={60}
-                className="w-full min-h-[44px] rounded-xl bg-white dark:bg-[#171717] border border-neutral-200 dark:border-neutral-800 px-3 text-sm text-neutral-950 dark:text-white"
+                className={`w-full ${inputCls}`}
               />
               <div className="flex gap-2">
                 <input
@@ -501,11 +514,11 @@ export function SidebarContent({
                   placeholder="Importe (€)"
                   value={fixedAmountRaw}
                   onChange={(e) => setFixedAmountRaw(e.target.value)}
-                  className="flex-1 min-h-[44px] rounded-xl bg-white dark:bg-[#171717] border border-neutral-200 dark:border-neutral-800 px-3 text-sm font-tabular text-neutral-950 dark:text-white"
+                  className={`flex-1 font-tabular ${inputCls}`}
                 />
                 <button
                   type="submit"
-                  className="min-h-[44px] px-4 rounded-xl bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 text-xs font-semibold"
+                  className="min-h-[44px] px-4 rounded-full bg-[var(--md-secondary)] text-[var(--md-on-secondary)] text-xs font-semibold"
                 >
                   Guardar
                 </button>
@@ -514,21 +527,21 @@ export function SidebarContent({
           )}
 
           {fixedExpenses.length === 0 ? (
-            <p className="text-xs text-neutral-500 dark:text-neutral-400 py-2">
+            <p className="text-xs text-[var(--md-on-surface-variant)] py-2">
               Sin gastos fijos registrados.
             </p>
           ) : (
-            <div className="divide-y divide-neutral-100 dark:divide-neutral-800">
+            <div className="divide-y divide-[var(--md-outline-variant)]/30">
               {fixedExpenses.map((item) => (
                 <div
                   key={item.id}
                   className="min-h-[54px] py-2 flex items-center justify-between gap-2"
                 >
                   <div className="min-w-0">
-                    <p className="text-sm font-medium text-neutral-950 dark:text-neutral-100 truncate">
+                    <p className="text-sm font-medium text-[var(--md-on-surface)] truncate">
                       {item.name}
                     </p>
-                    <p className="text-xs font-tabular text-neutral-500 dark:text-neutral-400">
+                    <p className="text-xs font-tabular text-[var(--md-on-surface-variant)]">
                       {formatCents(item.amountCents)}
                     </p>
                   </div>
@@ -541,18 +554,18 @@ export function SidebarContent({
                         setFixedAmountRaw((item.amountCents / 100).toFixed(2).replace('.', ','));
                         setShowFixedForm(true);
                       }}
-                      className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-neutral-500 hover:text-neutral-950 dark:hover:text-white"
+                      className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)] hover:bg-[var(--md-surface-container-high)]"
                       aria-label={`Editar ${item.name}`}
                     >
-                      <IconEdit className="w-4 h-4" />
+                      <IconEdit width={16} height={16} className="w-4 h-4" />
                     </button>
                     <button
                       type="button"
                       onClick={() => onDeleteFixedExpense(item.id)}
-                      className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-neutral-500 hover:text-red-600 dark:hover:text-red-400"
+                      className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full text-[var(--md-on-surface-variant)] hover:text-[var(--md-error)] hover:bg-[var(--md-error-container)]/50"
                       aria-label={`Eliminar ${item.name}`}
                     >
-                      <IconTrash className="w-4 h-4" />
+                      <IconTrash width={16} height={16} className="w-4 h-4" />
                     </button>
                   </div>
                 </div>
@@ -564,7 +577,7 @@ export function SidebarContent({
         {/* Suscripciones */}
         <section className="space-y-2.5">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold text-neutral-950 dark:text-neutral-100">
+            <h2 className="text-sm font-semibold text-[var(--md-on-surface)]">
               Suscripciones
             </h2>
             <button
@@ -576,9 +589,9 @@ export function SidebarContent({
                 setSubDay('1');
                 setShowSubForm((v) => !v);
               }}
-              className="min-h-[44px] px-3 rounded-xl flex items-center gap-1.5 text-xs font-medium text-neutral-950 dark:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition"
+              className="min-h-[44px] px-3.5 rounded-full flex items-center gap-1.5 text-xs font-semibold text-[var(--md-secondary)] hover:bg-[var(--md-surface-container-high)] md-transition"
             >
-              <IconPlus className="w-4 h-4" />
+              <IconPlus width={16} height={16} className="w-4 h-4" />
               Añadir
             </button>
           </div>
@@ -586,7 +599,7 @@ export function SidebarContent({
           {showSubForm && (
             <form
               onSubmit={handleSubSubmit}
-              className="rounded-2xl bg-neutral-50 dark:bg-[#0f0f0f] border border-neutral-200 dark:border-neutral-800 p-3.5 space-y-2.5"
+              className="rounded-2xl bg-[var(--md-surface-container)] border border-[var(--md-outline-variant)]/40 p-3.5 space-y-2.5"
             >
               <input
                 type="text"
@@ -594,7 +607,7 @@ export function SidebarContent({
                 value={subName}
                 onChange={(e) => setSubName(e.target.value)}
                 maxLength={60}
-                className="w-full min-h-[44px] rounded-xl bg-white dark:bg-[#171717] border border-neutral-200 dark:border-neutral-800 px-3 text-sm text-neutral-950 dark:text-white"
+                className={`w-full ${inputCls}`}
               />
               <div className="grid grid-cols-2 gap-2">
                 <input
@@ -603,7 +616,7 @@ export function SidebarContent({
                   placeholder="Importe (€)"
                   value={subAmountRaw}
                   onChange={(e) => setSubAmountRaw(e.target.value)}
-                  className="min-h-[44px] rounded-xl bg-white dark:bg-[#171717] border border-neutral-200 dark:border-neutral-800 px-3 text-sm font-tabular text-neutral-950 dark:text-white"
+                  className={`font-tabular ${inputCls}`}
                 />
                 <input
                   type="number"
@@ -612,12 +625,12 @@ export function SidebarContent({
                   placeholder="Día (1-31)"
                   value={subDay}
                   onChange={(e) => setSubDay(e.target.value)}
-                  className="min-h-[44px] rounded-xl bg-white dark:bg-[#171717] border border-neutral-200 dark:border-neutral-800 px-3 text-sm font-tabular text-neutral-950 dark:text-white"
+                  className={`font-tabular ${inputCls}`}
                 />
               </div>
               <button
                 type="submit"
-                className="w-full min-h-[44px] rounded-xl bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 text-xs font-semibold"
+                className="w-full min-h-[44px] rounded-full bg-[var(--md-secondary)] text-[var(--md-on-secondary)] text-xs font-semibold"
               >
                 Guardar suscripción
               </button>
@@ -625,21 +638,21 @@ export function SidebarContent({
           )}
 
           {subscriptions.length === 0 ? (
-            <p className="text-xs text-neutral-500 dark:text-neutral-400 py-2">
+            <p className="text-xs text-[var(--md-on-surface-variant)] py-2">
               Sin suscripciones registradas.
             </p>
           ) : (
-            <div className="divide-y divide-neutral-100 dark:divide-neutral-800">
+            <div className="divide-y divide-[var(--md-outline-variant)]/30">
               {subscriptions.map((item) => (
                 <div
                   key={item.id}
                   className="min-h-[54px] py-2 flex items-center justify-between gap-2"
                 >
                   <div className="min-w-0">
-                    <p className="text-sm font-medium text-neutral-950 dark:text-neutral-100 truncate">
+                    <p className="text-sm font-medium text-[var(--md-on-surface)] truncate">
                       {item.name}
                     </p>
-                    <p className="text-xs font-tabular text-neutral-500 dark:text-neutral-400">
+                    <p className="text-xs font-tabular text-[var(--md-on-surface-variant)]">
                       {formatCents(item.amountCents)} · Día {item.billingDay}
                     </p>
                   </div>
@@ -653,18 +666,18 @@ export function SidebarContent({
                         setSubDay(String(item.billingDay));
                         setShowSubForm(true);
                       }}
-                      className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-neutral-500 hover:text-neutral-950 dark:hover:text-white"
+                      className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)] hover:bg-[var(--md-surface-container-high)]"
                       aria-label={`Editar ${item.name}`}
                     >
-                      <IconEdit className="w-4 h-4" />
+                      <IconEdit width={16} height={16} className="w-4 h-4" />
                     </button>
                     <button
                       type="button"
                       onClick={() => onDeleteSubscription(item.id)}
-                      className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-neutral-500 hover:text-red-600 dark:hover:text-red-400"
+                      className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full text-[var(--md-on-surface-variant)] hover:text-[var(--md-error)] hover:bg-[var(--md-error-container)]/50"
                       aria-label={`Eliminar ${item.name}`}
                     >
-                      <IconTrash className="w-4 h-4" />
+                      <IconTrash width={16} height={16} className="w-4 h-4" />
                     </button>
                   </div>
                 </div>
@@ -683,9 +696,9 @@ export function SidebarContent({
         <button
           type="button"
           onClick={onOpenNewGroup}
-          className="w-full min-h-[48px] flex items-center justify-center gap-2 rounded-xl bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 text-sm font-semibold transition active:scale-[0.98]"
+          className="w-full min-h-[48px] flex items-center justify-center gap-2 rounded-full bg-[var(--md-secondary)] text-[var(--md-on-secondary)] hover:opacity-90 text-sm font-semibold md-transition active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]"
         >
-          <IconPlus className="w-4 h-4" />
+          <IconPlus width={16} height={16} className="w-4 h-4" />
           Nuevo grupo de cuentas claras
         </button>
 
@@ -696,30 +709,35 @@ export function SidebarContent({
               placeholder="Pegar enlace #/g/... o UUID"
               value={joinInput}
               onChange={(e) => setJoinInput(e.target.value)}
-              className="flex-1 min-h-[44px] rounded-xl bg-neutral-50 dark:bg-[#0f0f0f] border border-neutral-200 dark:border-neutral-800 px-3 text-xs text-neutral-950 dark:text-white placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-neutral-900 dark:focus:ring-white"
+              className={`flex-1 text-xs ${inputCls}`}
             />
             <button
               type="submit"
-              className="min-h-[44px] px-3.5 rounded-xl bg-neutral-100 dark:bg-[#1c1c1c] border border-neutral-200 dark:border-neutral-800 text-xs font-semibold text-neutral-950 dark:text-white hover:bg-neutral-200 dark:hover:bg-neutral-800 transition"
+              className="min-h-[44px] px-4 rounded-full bg-[var(--md-surface-container-high)] border border-[var(--md-outline-variant)]/45 text-xs font-semibold text-[var(--md-on-surface)] hover:bg-[var(--md-surface-container-highest)] md-transition"
             >
               Abrir
             </button>
           </div>
-          {joinError && <p className="text-xs text-red-600 dark:text-red-400">{joinError}</p>}
+          {joinError && (
+            <p className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--md-error)]">
+              <IconAlertTriangle width={14} height={14} className="w-3.5 h-3.5 shrink-0" />
+              {joinError}
+            </p>
+          )}
         </form>
       </div>
 
       <section className="space-y-2">
-        <h2 className="text-sm font-semibold text-neutral-950 dark:text-neutral-100">
+        <h2 className="text-sm font-semibold text-[var(--md-on-surface)]">
           Grupos guardados en este dispositivo
         </h2>
 
         {savedGroups.length === 0 ? (
-          <p className="text-xs text-neutral-500 dark:text-neutral-400 py-3 leading-relaxed">
+          <p className="text-xs text-[var(--md-on-surface-variant)] py-3 leading-relaxed">
             Cuando crees o abras un enlace de grupo, aparecerá guardado aquí para volver cuando quieras sin registrarte.
           </p>
         ) : (
-          <div className="divide-y divide-neutral-100 dark:divide-neutral-800">
+          <div className="divide-y divide-[var(--md-outline-variant)]/30">
             {savedGroups.map((group) => {
               const isCurrent = activeGroupId === group.id;
               return (
@@ -730,32 +748,44 @@ export function SidebarContent({
                   <button
                     type="button"
                     onClick={() => onOpenGroup(group.id)}
-                    className="flex-1 min-w-0 min-h-[44px] text-left flex items-center justify-between gap-2 rounded-xl px-2 -mx-2 hover:bg-neutral-100 dark:hover:bg-neutral-800/60 transition"
+                    className={`flex-1 min-w-0 min-h-[44px] text-left flex items-center justify-between gap-2 rounded-2xl px-3 -mx-2 md-transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)] ${
+                      isCurrent
+                        ? 'bg-[var(--md-secondary-container)] text-[var(--md-on-secondary-container)]'
+                        : 'hover:bg-[var(--md-surface-container-high)]'
+                    }`}
                   >
                     <div className="min-w-0">
                       <p
                         className={`text-sm truncate ${
-                          isCurrent
-                            ? 'font-bold text-neutral-950 dark:text-white'
-                            : 'font-medium text-neutral-800 dark:text-neutral-200'
+                          isCurrent ? 'font-bold' : 'font-medium text-[var(--md-on-surface)]'
                         }`}
                       >
                         {group.title}
                       </p>
-                      <p className="text-xs text-neutral-500 dark:text-neutral-400 font-tabular">
+                      <p
+                        className={`text-xs font-tabular ${
+                          isCurrent
+                            ? 'text-[var(--md-on-secondary-container)]/80'
+                            : 'text-[var(--md-on-surface-variant)]'
+                        }`}
+                      >
                         {formatShortDateES(group.lastVisitedAt.slice(0, 10))}
                         {group.participantCount ? ` · ${group.participantCount} pers.` : ''}
                       </p>
                     </div>
-                    <IconChevronRight className="w-4 h-4 text-neutral-400 shrink-0" />
+                    <IconChevronRight
+                      width={16}
+                      height={16}
+                      className="w-4 h-4 text-[var(--md-outline)] shrink-0"
+                    />
                   </button>
                   <button
                     type="button"
                     onClick={() => onRemoveSavedGroup(group.id)}
-                    className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-neutral-400 hover:text-red-600 dark:hover:text-red-400 shrink-0"
+                    className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full text-[var(--md-on-surface-variant)] hover:text-[var(--md-error)] hover:bg-[var(--md-error-container)]/50 shrink-0"
                     aria-label={`Quitar ${group.title} de la lista`}
                   >
-                    <IconTrash className="w-4 h-4" />
+                    <IconTrash width={16} height={16} className="w-4 h-4" />
                   </button>
                 </div>
               );

@@ -8,9 +8,13 @@ const REPEAT_DELAY_MS = 600_000; // 10 minutos tras cerrar o interactuar
 
 interface KofiDonationToastProps {
   hasFabVisible?: boolean;
+  sidebarVisible?: boolean;
 }
 
-export function KofiDonationToast({ hasFabVisible = true }: KofiDonationToastProps) {
+export function KofiDonationToast({
+  hasFabVisible = true,
+  sidebarVisible = true,
+}: KofiDonationToastProps) {
   const [visible, setVisible] = useState(false);
   const nextShowAtRef = useRef<number>(Date.now() + INITIAL_DELAY_MS);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -75,23 +79,25 @@ export function KofiDonationToast({ hasFabVisible = true }: KofiDonationToastPro
       role="status"
       aria-live="polite"
       aria-label="Apoyar a Finanzas by XivIoT"
-      className={`fixed z-40 left-4 right-4 sm:left-auto sm:right-6 sm:w-[376px] lg:right-auto lg:left-[434px] lg:bottom-6 ${
+      className={`fixed z-40 left-4 right-4 sm:left-auto sm:right-6 sm:w-[376px] lg:right-auto lg:bottom-6 ${
+        sidebarVisible ? 'lg:left-[448px] xl:left-[476px]' : 'lg:left-[112px]'
+      } ${
         hasFabVisible
-          ? 'bottom-[calc(196px+env(safe-area-inset-bottom,0px))]'
-          : 'bottom-[calc(132px+env(safe-area-inset-bottom,0px))]'
+          ? 'bottom-[calc(198px+env(safe-area-inset-bottom,0px))]'
+          : 'bottom-[calc(88px+env(safe-area-inset-bottom,0px))]'
       }`}
     >
-      <div className="rounded-3xl bg-white/95 dark:bg-[#171717]/95 backdrop-blur-xl border border-neutral-200 dark:border-neutral-800 shadow-2xl p-4 sm:p-5 space-y-3.5">
+      <div className="rounded-[28px] bg-[var(--md-surface-container-low)]/96 backdrop-blur-md border border-[var(--md-outline-variant)]/55 shadow-lg p-4 sm:p-5 space-y-3.5">
         <div className="flex items-start justify-between gap-2">
           <div className="flex items-start gap-3 min-w-0">
-            <div className="h-10 w-10 rounded-2xl bg-neutral-100 dark:bg-[#222222] border border-neutral-200 dark:border-neutral-800 flex items-center justify-center shrink-0 text-neutral-900 dark:text-white">
-              <IconCoffee className="w-5 h-5" />
+            <div className="h-10 w-10 rounded-2xl bg-[var(--md-secondary-container)] text-[var(--md-on-secondary-container)] flex items-center justify-center shrink-0">
+              <IconCoffee width={20} height={20} className="w-5 h-5" />
             </div>
             <div className="min-w-0">
-              <p className="text-xs font-semibold text-neutral-950 dark:text-white">
+              <p className="text-xs font-semibold text-[var(--md-on-surface)]">
                 Apoya Finanzas by XivIoT
               </p>
-              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed mt-0.5">
+              <p className="text-xs text-[var(--md-on-surface-variant)] leading-relaxed mt-0.5">
                 Si te ayuda a organizar tus gastos sin cuentas ni anuncios, puedes invitar a un café al proyecto.
               </p>
             </div>
@@ -100,10 +106,10 @@ export function KofiDonationToast({ hasFabVisible = true }: KofiDonationToastPro
           <button
             type="button"
             onClick={dismissAndReschedule}
-            className="min-h-[44px] min-w-[44px] -mr-1.5 -mt-1.5 flex items-center justify-center rounded-xl text-neutral-500 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition shrink-0"
+            className="min-h-[44px] min-w-[44px] -mr-1.5 -mt-1.5 flex items-center justify-center rounded-full text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)] hover:bg-[var(--md-surface-container-high)] md-transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)] shrink-0"
             aria-label="Cerrar notificación"
           >
-            <IconClose className="w-4 h-4" />
+            <IconClose width={16} height={16} className="w-4 h-4" />
           </button>
         </div>
 
@@ -113,16 +119,16 @@ export function KofiDonationToast({ hasFabVisible = true }: KofiDonationToastPro
             target="_blank"
             rel="noopener noreferrer"
             onClick={dismissAndReschedule}
-            className="flex-1 min-h-[44px] px-4 rounded-xl bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 text-xs font-semibold flex items-center justify-center gap-2 transition active:scale-[0.98]"
+            className="flex-1 min-h-[44px] px-4 rounded-full bg-[var(--md-secondary)] text-[var(--md-on-secondary)] hover:opacity-90 text-xs font-semibold flex items-center justify-center gap-2 md-transition active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]"
           >
-            <IconCoffee className="w-4 h-4 shrink-0" />
+            <IconCoffee width={16} height={16} className="w-4 h-4 shrink-0" />
             <span>Donación</span>
           </a>
 
           <button
             type="button"
             onClick={dismissAndReschedule}
-            className="min-h-[44px] px-4 rounded-xl bg-neutral-100 dark:bg-[#1c1c1c] border border-neutral-200 dark:border-neutral-800 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:bg-neutral-200 dark:hover:bg-neutral-800 transition active:scale-[0.98]"
+            className="min-h-[44px] px-4 rounded-full bg-[var(--md-surface-container-high)] border border-[var(--md-outline-variant)]/45 text-xs font-semibold text-[var(--md-on-surface)] hover:bg-[var(--md-surface-container-highest)] md-transition active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]"
           >
             Ahora no
           </button>
